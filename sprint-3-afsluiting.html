@@ -31,17 +31,41 @@
   </nav>
   <main class="devlog-page">
     <h1>Afsluiting van Sprint 3</h1>
-    <p class="intro">Een terugblik op de sprint en een vooruitblik naar Sprint 4.</p>
+    <p class="intro">Een terugblik op de sprint, mijn leerpunten en een vooruitblik naar Sprint 4.</p>
 
     <section class="card">
-      <h2>Terugblik op Sprint 3</h2>
-      <p>Deze sprint heb ik veel verschillende dingen aangeraakt: mijn documentatie netter gemaakt, de field test echt uitgevoerd, onderzoek naar licht en stemming gedaan, en vooral de mood light van idee naar een werkende demo gebracht die in de Reachy-app meedraait. Het idee om externe hardware aan Reachy te koppelen, dat op het festival begon als feedback van Claar, is zo een concreet resultaat geworden waar Bin enthousiast over was.</p>
-      <p>Wat tegenviel was de poging om de lamp via cloudcutter los te koppelen van de cloud. Dat kostte veel tijd en lukte uiteindelijk niet omdat de firmware gepatcht is. Daar heb ik van geleerd om eerder de officiële of gedocumenteerde route te proberen voordat ik in een exploit duik. Tegelijk leverde het veel op: ik heb met Linux gewerkt, een exploit-tool met Docker opgezet, en de officiële Tuya-route gevonden die het alsnog liet werken.</p>
+      <h2>Wat ik heb geleerd</h2>
+      <p>Het grootste wat ik deze sprint leerde, is dat de &ldquo;coole&rdquo; oplossing niet altijd de beste is. Ik stak veel tijd in het loskoppelen van de lamp via cloudcutter, terwijl de officiële Tuya-route uiteindelijk net zo goed werkte. Toen elk firmwareprofiel precies hetzelfde faalde, begreep ik dat het probleem structureel was en niet aan mijn keuze lag. Daar leerde ik om een herhaald patroon als signaal te zien.</p>
+      <p>Ik leerde ook veel nieuwe dingen door te doen: werken in Linux vanaf een live-USB, een exploit-tool met Docker opzetten, en een lamp lokaal aansturen met <code>tinytuya</code>. En ik leerde dat iets netjes laten meedraaien in een bestaande app (de mood light in de Reachy-app) iets anders is dan een losse test werkend krijgen: je moet op de juiste plek inhaken en rekening houden met timing.</p>
+    </section>
+    <section class="card">
+      <h2>Wat kan beter</h2>
+      <p>Ik had eerder de officiële of gedocumenteerde route moeten proberen voordat ik in de cloudcutter-exploit dook. Dat had me veel tijd bespaard. Ook merkte ik dat ik mijn documentatie en mijn DevLog soms te veel achteraf bijwerk, terwijl het makkelijker is om tijdens het werk meteen op te schrijven wat ik doe en waarom.</p>
+    </section>
+    <section class="card">
+      <h2>Waar ik nog tegenaan loop</h2>
+      <ul>
+        <li>De lamp accepteert maar een verbinding tegelijk, dus ik moet opletten dat niet twee scripts of de app tegelijk verbinden.</li>
+        <li>Het licht zit nog niet echt in de robot; het is nu nog een losse lamp ernaast.</li>
+        <li>De speaker (en mogelijk een microfoon) moet nog echt in de Reachy-app geïntegreerd worden, net als de mood light.</li>
+        <li>Voor de EXPO moeten we nog een eigen, wat geïsoleerde ruimte voor Reachy regelen, zodat bezoekers het scenario goed kunnen ervaren.</li>
+      </ul>
+    </section>
+    <section class="card question">
+      <h2>Mijn feedbackvraag aan de groep</h2>
+      <p>Hoe ronden we alles goed af voor Sprint 4 en de EXPO? Ik bedoel de hele setup van Reachy: de juiste data aflezen met de sensoren, en de lampen en externe hardware aansturen, zodat we de gebruiker echt dat &ldquo;dark&rdquo; gevoel geven.</p>
     </section>
     <section class="card">
       <h2>Idee voor Sprint 4</h2>
       <p>In Sprint 4 wil ik het &ldquo;I Miss You&rdquo;-concept echt werkend krijgen. Het idee is dat we daarvoor een eigen, wat geïsoleerde ruimte voor Reachy hebben op de EXPO, zodat bezoekers het scenario goed kunnen ervaren.</p>
       <p>Op mijn deel wil ik de lamp en de speaker verder uitwerken: het licht echt in de robot brengen (bijvoorbeeld een dunne LED-strip in de torso die meebeweegt met de stemming, zoals Bin voorstelde) en geluid per stemming toevoegen via de speaker. Mogelijk pas ik ook een paar van Bin's andere ideeen toe, zoals een koptelefoon of een microfoon.</p>
+    </section>
+    <section class="card">
+      <h2>Leerdoelen</h2>
+      <p><strong>Persoonlijk leiderschap.</strong> Op elke pagina schrijf ik op wat ik leer, en hierboven wat beter kan. Ik haalde feedback op bij Bin en het team tijdens de sprint review en vertaalde die naar de volgende stappen (licht in de torso, de speaker). Ik stuurde mijn eigen leerproces door eerst zelf de exploit te proberen en, toen dat niet lukte, over te stappen op de officiële route. Ik nam initiatief door de planning met deadlines voor het team te maken.</p>
+      <p><strong>Onderzoekend en kritisch.</strong> Ik begon met een duidelijke vraag en deed echt onderzoek naar hoe licht de stemming beïnvloedt, met echte papers die ik samen met Rio op validiteit controleerde. Ik keek kritisch naar mijn eigen aanpak: toen elk cloudcutter-profiel hetzelfde faalde, concludeerde ik dat de firmware gepatcht was in plaats van door te blijven proberen. Ik koos bewust de officiële Tuya-route boven de exploit.</p>
+      <p><strong>Ontwerpen en realiseren.</strong> Ik werkte vanuit een plan: van de lamp lokaal aansturen met <code>tinytuya</code> naar een mood-light-service die in de Reachy-app meedraait. Ik keek eerst wat er al bestond (de mirror-presets en <code>tinytuya</code>) en testte los met mock-data voordat ik het in de app zette. Ik hield rekening met de gebruiker en veiligheid: de lokale sleutel staat niet in Git, en bij de field test hielden we de testpersonen anoniem.</p>
+      <p><strong>Managen en samenwerken.</strong> Ik maakte de planning met deadlines en we hielden standups op maandag, donderdag en vrijdag. Ik werkte met een user story in GitLab op een eigen branch. Mijn mood light draait in de gedeelde Reachy-app en reageert op dezelfde knoppen als de mirror-presets van het team, dus mijn werk is bruikbaar voor de anderen. Ik stemde mijn deel af met Rio (over de focus van de sprint) en met het team (over de field test).</p>
     </section>
 
     <div class="pagenav"><a href="sprint-3-review.html">← 10 Sprint review</a><span></span></div>
