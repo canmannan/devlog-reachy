@@ -26,41 +26,91 @@
       <a href="sprint-3-evenement.html">8 Evenement</a>
       <a href="sprint-3-speaker.html">9 Speaker</a>
       <a href="sprint-3-review.html">10 Sprint review</a>
+      <a href="sprint-3-afsluiting.html">Afsluiting</a>
       <a class="s2-home" href="index.html">← Home</a>
   </nav>
   <main class="devlog-page">
     <h1>Sprint 3</h1>
-    <p class="intro">Doel. Reachy donkerder maken en de basis netter neerzetten.</p>
-    <p class="datum">9 november t/m 27 november 2026</p>
+    <p class="intro">DevLog Bio-Reachy</p>
 
     <section class="card">
-      <h2>Waar Sprint 3 over gaat</h2>
-      <p>In Sprint 3 ligt de focus op het donkerder maken van de robot. Daarnaast moest ik mijn documentatie van de ademsensor netter maken, bereidden we een field test voor en onderzocht ik hoe licht en een lamp daarbij kunnen helpen.</p>
-    </section>
-    <section class="card">
-      <h2>Wat ik deze sprint deed</h2>
+      <h2>Waar gaat deze sprint over?</h2>
+      <p>In Sprint 2 kreeg de ademsensor zijn plek op de robot. In Sprint 3 ligt de focus op het donkerder maken van Reachy en op het netter neerzetten van de basis.</p>
+      <p>Dit zijn de drie doelen.</p>
       <ul>
-        <li><a href="sprint-3-documentatie.html">Documentatie bijwerken</a>. De ademsensor opnieuw beschreven op vier pagina's, naar aanleiding van de feedback van Rio.</li>
-        <li><a href="sprint-3-fieldtesting.html">Field testing</a>. Het scenario &ldquo;I Miss You&rdquo; uitgewerkt met een provocatype check, een testopzet, een testscript en een gestructureerd interview.</li>
-        <li><a href="sprint-3-licht.html">Licht en stemming</a>. Onderzoek naar hoe licht stemming beïnvloedt en welke lichtstanden we kunnen gebruiken.</li>
-        <li><a href="sprint-3-lamp.html">De lamp testen</a>. Kijken of een echte lamp de kleuren en de snelheid over wifi aankan.</li>
-        <li><a href="sprint-3-linux.html">Linux opzetten</a>. Linux Mint vanaf een live-USB gedraaid om cloudcutter te kunnen gebruiken.</li>
-        <li><a href="sprint-3-cloudcutter.html">Cloudcutter</a>. Geprobeerd de lamp los te koppelen van de cloud met een exploit-tool.</li>
-        <li><a href="sprint-3-moodlight.html">Mood light</a>. De lamp lokaal laten meereageren op de stemming, ingebouwd in de Reachy-app.</li>
-        <li><a href="sprint-3-evenement.html">Evenement</a>. VU Conversations met Meredith Whittaker (president van Signal) over privacy, AI en tech.</li>
-        <li><a href="sprint-3-speaker.html">Speaker</a>. Een eerste, losse geluidstest met de IKEA KALLSUP, als verkenning voor Sprint 4.</li>
-        <li><a href="sprint-3-review.html">Sprint review</a>. De demo laten zien en feedback opgehaald voor Sprint 4.</li>
+        <li><strong>Documentatie netter maken.</strong> De documentatie van de ademsensor bijwerken, naar aanleiding van de feedback van Rio.</li>
+        <li><strong>Reachy donkerder maken met licht.</strong> Onderzoeken hoe licht de stemming beïnvloedt, en een echte lamp op de gemeten stemming laten reageren.</li>
+        <li><strong>Testen met mensen.</strong> De field test &ldquo;I Miss You&rdquo; voorbereiden en uitvoeren, om te leren hoe bezoekers op ons concept reageren.</li>
       </ul>
     </section>
     <section class="card">
-      <h2>Idee voor Sprint 4</h2>
-      <p>Naast licht wil ik Reachy ook met geluid laten reageren op de gemeten mood: een zachte toon bij calm, een kort belletje bij neutral en een sneller patroon bij stressed, afgespeeld via de IKEA KALLSUP over Bluetooth. De eerste losse test hiervan (hierboven) liet al zien dat dit non-blocking kan en dat een ontbrekende speaker netjes afgevangen kan worden.</p>
+      <h2>Mijn team</h2>
+      <ul>
+        <li><strong>Can (ik)</strong> doet de ademsensor-documentatie, het onderzoek naar licht en stemming, de lamp en de mood light, het Linux- en cloudcutter-werk, en de planning.</li>
+        <li><strong>Rio</strong> is teamleider, deed onderzoek en werkte verder aan de pulssensor. Hij gaf ook feedback op mijn documentatie.</li>
+        <li><strong>Dipin</strong> maakte de ruimte voor de EXPO: 3D-modelleren en materialen zoeken, en de setup met ons bespreken.</li>
+        <li><strong>Niek</strong> werkte aan het versturen van het bericht in het &ldquo;I Miss You&rdquo;-concept, en herinnerde het team aan de deadlines.</li>
+        <li><strong>Yusuf</strong> deed de API-implementatie van Reachy met de nieuwe API-key en de verdere AI-setup, en documenteerde de standups.</li>
+        <li><strong>Bin Yu</strong> is de opdrachtgever (Digital Life, HvA).</li>
+        <li><strong>Claar</strong> is onze mentor.</li>
+      </ul>
     </section>
     <section class="card">
-      <h2>Terugblik op Sprint 3</h2>
-      <p>Deze sprint heb ik veel verschillende dingen aangeraakt: mijn documentatie netter gemaakt, de field test echt uitgevoerd, onderzoek naar licht en stemming gedaan, en vooral de mood light van idee naar een werkende demo gebracht die in de Reachy-app meedraait. Het idee om externe hardware aan Reachy te koppelen, dat op het festival begon als feedback van Claar, is zo een concreet resultaat geworden waar Bin enthousiast over was.</p>
-      <p>Wat tegenviel was de poging om de lamp via cloudcutter los te koppelen van de cloud. Dat kostte veel tijd en lukte uiteindelijk niet omdat de firmware gepatcht is. Daar heb ik van geleerd om eerder de officiële of gedocumenteerde route te proberen voordat ik in een exploit duik. Tegelijk leverde het veel op: ik heb met Linux gewerkt, een exploit-tool met Docker opgezet, en de officiële Tuya-route gevonden die het alsnog liet werken.</p>
-      <p>Naar Sprint 4 neem ik mee: het licht echt in de robot brengen (een dunne strip in de torso) en het laten pulseren met de stemming, en geluid toevoegen via een speaker (en mogelijk een microfoon), waar ik deze sprint al een eerste losse test mee deed.</p>
+      <h2>Het begin van de sprint</h2>
+      <p>De sprint begon op maandag 9 november. Op dinsdag 10 november brainstormde ik met mijn team over een idee dat ik op het Society Festival kreeg: externe hardware aan Reachy koppelen om de stemming te laten zien. Daarna schreef ik mijn user story in GitLab, zodat ik er een eigen branch bij kon maken.</p>
+      <p>Mijn hoofd-user-story voor deze sprint:</p>
+      <ul>
+        <li><strong>De lamp op de stemming.</strong> &ldquo;When Reachy has worked out my mood from my breathing and pulse data, I want the lamp next to the robot to change its color and light effect to match, so I can see straight away how the robot reads my state.&rdquo; Dit zijn vooral pagina 3 tot en met 7.</li>
+      </ul>
+      <p>Daarnaast moest ik mijn documentatie van de ademsensor bijwerken (pagina 1) en bereidde ik met het team de field test voor (pagina 2).</p>
+    </section>
+    <section class="card">
+      <h2>Planning en standups</h2>
+      <p>Ik heb voor deze sprint de <a href="https://studio.dev.hihva.nl/dark-tech/projects/2026-2027-semester-1/when-robots-know-your-body/sprints/3/planning/" target="_blank" rel="noopener">planning met deadlines</a> gemaakt, zodat iedereen wist wat er wanneer af moest. Niek herinnerde het team aan die deadlines.</p>
+      <p>We hielden standups op maandag, donderdag en vrijdag. Op dinsdag deden we ze fysiek, dus daar was geen apart verslag van. In elke standup bespraken we per persoon wat je had gedaan, wat je ging doen en of je hulp nodig had. Yusuf documenteerde de standups.</p>
+      <figure class="figure-narrow">
+        <img src="sprint3/standup.png" alt="Standup-verslag met per teamlid wat gedaan is, wat gaat gebeuren en of hulp nodig is">
+        <figcaption>Een voorbeeld van een gedocumenteerde standup.</figcaption>
+      </figure>
+    </section>
+    <section class="card">
+      <h2>Tijdlijn</h2>
+      <ul>
+        <li><strong>ma 9 nov.</strong> Start van de sprint.</li>
+        <li><strong>di 10 nov.</strong> Brainstorm met het team over externe hardware voor de stemming (Microsoft Whiteboard). Start van de documentatie.</li>
+        <li><strong>wo&ndash;do 11&ndash;12 nov.</strong> De user story geschreven in GitLab en de documentatie van de ademsensor bijgewerkt. <a href="sprint-3-documentatie.html" style="color:#002ea3">Pagina 1</a> en <a href="sprint-3-lamp.html" style="color:#002ea3">4</a></li>
+        <li><strong>vr 13 nov.</strong> Field test voorbereid in de workshop, en de tweede feedbackronde van Rio op de documentatie verwerkt. <a href="sprint-3-fieldtesting.html" style="color:#002ea3">Pagina 2</a> en <a href="sprint-3-documentatie.html" style="color:#002ea3">1</a></li>
+        <li><strong>za&ndash;zo 14&ndash;15 nov.</strong> Een speed- en latency-test op de lamp. <a href="sprint-3-lamp.html" style="color:#002ea3">Pagina 4</a></li>
+        <li><strong>di 17 nov.</strong> Het idee gepitcht aan Bin, die enthousiast was. <a href="sprint-3-lamp.html" style="color:#002ea3">Pagina 4</a></li>
+        <li><strong>vr 20 nov.</strong> Het onderzoek naar licht en stemming afgerond, en 's avonds naar VU Conversations met Meredith Whittaker. <a href="sprint-3-licht.html" style="color:#002ea3">Pagina 3</a> en <a href="sprint-3-evenement.html" style="color:#002ea3">8</a></li>
+        <li><strong>za&ndash;zo 21&ndash;22 nov.</strong> De field test uitgevoerd met drie testpersonen. <a href="sprint-3-fieldtesting.html" style="color:#002ea3">Pagina 2</a></li>
+        <li><strong>wo 25 nov.</strong> Linux Mint opgezet, cloudcutter geprobeerd, en een eerste geluidstest met de KALLSUP. <a href="sprint-3-linux.html" style="color:#002ea3">Pagina 5</a>, <a href="sprint-3-cloudcutter.html" style="color:#002ea3">6</a> en <a href="sprint-3-speaker.html" style="color:#002ea3">9</a></li>
+        <li><strong>do 26 nov.</strong> Cloudcutter afgerond (lukte niet), de officiële Tuya-route gaf de lokale sleutel, en de mood light werkte in de app. <a href="sprint-3-cloudcutter.html" style="color:#002ea3">Pagina 6</a>, <a href="sprint-3-lamp.html" style="color:#002ea3">4</a> en <a href="sprint-3-moodlight.html" style="color:#002ea3">7</a></li>
+        <li><strong>vr 27 nov.</strong> Sprint review, online via Teams. <a href="sprint-3-review.html" style="color:#002ea3">Pagina 10</a></li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>Hoe de keten werkt</h2>
+      <p>De ademriem stuurt mijn ademhaling via Bluetooth naar de ESP32. De ESP32 doet de ademberekeningen en stuurt die via wifi door naar de Reachy-app op mijn laptop. De app leidt daar een stemming uit af en stuurt daarmee direct de lamp aan over wifi.</p>
+      <p><span class="tag">Riem</span> &rarr; <span class="tag">ESP32 (ademberekeningen)</span> &rarr; <span class="tag">WebSocket (wifi)</span> &rarr; <span class="tag">Reachy-app (laptop)</span> &rarr; <span class="tag">Mood light</span> &rarr; <span class="tag">Lamp</span></p>
+      <p>De ESP32 stuurt de lamp dus niet zelf aan. Hij is al druk met de ademberekeningen en heeft daar niet genoeg kracht voor over, dus de laptop regelt de lamp.</p>
+      <p>Ik heb de pagina's opgedeeld in kleine stukken. Elke pagina heeft een datum, mijn stappen en hoe ik problemen oploste.</p>
+    </section>
+    <section class="card">
+      <h2>Pagina's van deze sprint</h2>
+      <ul>
+        <li><a href="sprint-3-documentatie.html" style="color:#002ea3">1. Documentatie bijwerken</a></li>
+        <li><a href="sprint-3-fieldtesting.html" style="color:#002ea3">2. Field testing, het scenario &ldquo;I Miss You&rdquo;</a></li>
+        <li><a href="sprint-3-licht.html" style="color:#002ea3">3. Onderzoek naar licht en stemming</a></li>
+        <li><a href="sprint-3-lamp.html" style="color:#002ea3">4. De lamp testen</a></li>
+        <li><a href="sprint-3-linux.html" style="color:#002ea3">5. Linux opzetten</a></li>
+        <li><a href="sprint-3-cloudcutter.html" style="color:#002ea3">6. Cloudcutter</a></li>
+        <li><a href="sprint-3-moodlight.html" style="color:#002ea3">7. Mood light in de app</a></li>
+        <li><a href="sprint-3-evenement.html" style="color:#002ea3">8. Evenement: VU Conversations</a></li>
+        <li><a href="sprint-3-speaker.html" style="color:#002ea3">9. Speaker (KALLSUP)</a></li>
+        <li><a href="sprint-3-review.html" style="color:#002ea3">10. Sprint review</a></li>
+        <li><a href="sprint-3-afsluiting.html" style="color:#002ea3">Afsluiting van Sprint 3</a></li>
+      </ul>
     </section>
 
     <div class="pagenav"><span></span><a href="sprint-3-documentatie.html">1 Documentatie →</a></div>

@@ -26,6 +26,7 @@
       <a href="sprint-3-evenement.html">8 Evenement</a>
       <a href="sprint-3-speaker.html">9 Speaker</a>
       <a href="sprint-3-review.html">10 Sprint review</a>
+      <a href="sprint-3-afsluiting.html">Afsluiting</a>
       <a class="s2-home" href="index.html">← Home</a>
   </nav>
   <main class="devlog-page">
@@ -43,14 +44,14 @@
       <ul>
         <li>Hoe kleur en helderheid van licht stemming kunnen beïnvloeden.</li>
         <li>Vier lichtstanden voor Reachy. Kalmerend, activerend, donker en spiegelend (het licht volgt de ademhaling van de gebruiker).</li>
-        <li>Hoe je met een ESP32 een LED kunt aansturen met PWM.</li>
+        <li>Hoe je met een ESP32 een LED kunt aansturen met PWM. In de praktijk stuur ik de lamp hier niet mee aan: de ESP32 doet al de ademberekeningen en heeft daar niet genoeg kracht voor over, dus de laptop regelt de lamp (zie <a href="sprint-3-lamp.html">4 Lamp testen</a>).</li>
         <li>Een voorstel voor een experiment en een klein proof of concept in Python.</li>
       </ul>
     </section>
     <section class="card">
       <h2>Wat ik hieruit leer</h2>
       <p>Licht beïnvloedt stemming via twee routes: indirect (licht stuurt je bioritme en slaap, wat op de lange termijn de stemming beïnvloedt) en direct (licht werkt binnen minuten in op alertheid en emotie, vooral via lichtgevoelige cellen in het oog die het sterkst reageren op blauw licht). Voor een korte interactie zoals bij Reachy is vooral de directe route relevant.</p>
-      <p>Voor korte effecten blijken helderheid, verzadiging en donkerte het betrouwbaarst: feller en verzadigder licht verhoogt de arousal, rood werkt iets activerender dan blauw, donker verhoogt onrust en schrikreacties, en een warme, knusse sfeer helpt juist om te herstellen van een negatieve stemming. Het effect van alleen de kleurtemperatuur is onduidelijk. Onze sensoren (ademhaling, hartslag) kunnen veranderingen in arousal laten zien, maar niet of iemand het prettig of onprettig vindt &mdash; dat blijft lastig te meten zonder zelfrapportage.</p>
+      <p>Voor korte effecten blijken helderheid, verzadiging en donkerte het betrouwbaarst: feller en verzadigder licht verhoogt de arousal, rood werkt iets activerender dan blauw, donker verhoogt onrust en schrikreacties, en een warme, knusse sfeer helpt juist om te herstellen van een negatieve stemming. Het effect van alleen de kleurtemperatuur is onduidelijk. Onze sensoren (ademhaling, hartslag) kunnen veranderingen in arousal laten zien, maar niet of iemand het prettig of onprettig vindt, dat blijft lastig te meten zonder zelfrapportage.</p>
       <p class="bronnen"><span class="label">Bronnen.</span> LeGates, T. A., Fernandez, D. C., &amp; Hattar, S. (2014). <i>Light as a central modulator of circadian rhythms, sleep and affect.</i> Nature Reviews Neuroscience, 15(7), 443&ndash;454. <a href="https://doi.org/10.1038/nrn3743" target="_blank" rel="noopener">https://doi.org/10.1038/nrn3743</a>. Kuijsters, A., Redi, J., de Ruyter, B., &amp; Heynderickx, I. (2015). <i>Lighting to make you feel better.</i> PLOS ONE, 10(7), e0132732. <a href="https://doi.org/10.1371/journal.pone.0132732" target="_blank" rel="noopener">https://doi.org/10.1371/journal.pone.0132732</a>. Weijs, M. L., et al. (2023). <i>Effects of environmental colours in virtual reality.</i> Royal Society Open Science, 10(10). <a href="https://doi.org/10.1098/rsos.230432" target="_blank" rel="noopener">https://doi.org/10.1098/rsos.230432</a>. De volledige bronnenlijst (22 bronnen, APA) staat in mijn <a href="https://studio.dev.hihva.nl/dark-tech/projects/2026-2027-semester-1/when-robots-know-your-body/research/hardware_and_mood/light-and-mood-research/" target="_blank" rel="noopener">research-document</a>.</p>
     </section>
 
