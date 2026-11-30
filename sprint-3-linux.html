@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevLog Sprint 3 - 5. Linux opzetten</title>
+  <link rel="stylesheet" href="stylish.css">
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
+</head>
+<body class="devlog sprint2">
+<div class="s2-layout">
+  <nav class="s2-side">
+    <p class="s2-title">Sprint 3</p>
+      <a href="sprint-3.html">Overzicht</a>
+      <a href="sprint-3-documentatie.html">1 Documentatie</a>
+      <a href="sprint-3-fieldtesting.html">2 Field testing</a>
+      <a href="sprint-3-licht.html">3 Licht en stemming</a>
+      <a href="sprint-3-lamp.html">4 Lamp testen</a>
+      <a href="sprint-3-linux.html" class="actief">5 Linux opzetten</a>
+      <a href="sprint-3-cloudcutter.html">6 Cloudcutter</a>
+      <a href="sprint-3-moodlight.html">7 Mood light</a>
+      <a href="sprint-3-evenement.html">8 Evenement</a>
+      <a href="sprint-3-speaker.html">9 Speaker</a>
+      <a href="sprint-3-review.html">10 Sprint review</a>
+      <a class="s2-home" href="index.html">← Home</a>
+  </nav>
+  <main class="devlog-page">
+    <h1>5. Linux opzetten</h1>
+    <p class="intro">Om cloudcutter te kunnen draaien had ik Linux nodig. Dit is hoe en waarom ik dat opzette.</p>
+    <p class="datum">di 25 november 2026</p>
+
+    <section class="card">
+      <h2>Waarom Linux</h2>
+      <p>Mijn eerste poging om de lamp lokaal te besturen ging via de officiële Tuya IoT-route, om de lokale sleutel op te vragen. Dat lukte toen niet (datacenter-mismatch, zie <a href="sprint-3-lamp.html">4 Lamp testen</a>). Daarom wilde ik de lamp helemaal loskoppelen van de cloud met <code>tuya-cloudcutter</code>. Die tool draait alleen op Linux en moet via een wifi-kaart naar de lamp scannen.</p>
+      <p>Ik had geen externe wifi-kaart, dus moest de ingebouwde wifi onder Linux gebruiken. Dual-booten wilde ik niet, want dat betekent de schijf opnieuw indelen en Windows naast Linux installeren. Dat was voor een paar tests te veel gedoe en risico.</p>
+    </section>
+    <section class="card uitleg">
+      <h2>Uitleg. Mijn denkwijze</h2>
+      <p>Ik koos ervoor om Linux Mint vanaf een <strong>live-USB</strong> te draaien. Zo staat er niets permanents op de laptop en is er geen dual boot nodig: na afsluiten is de laptop weer precies zoals hij was. Tegelijk kon ik tijdens het werken in Linux gewoon in de browser dingen opzoeken en mijn werk in mijn Git-branch pushen, dus ik verloor geen tijd door het wisselen van besturingssysteem.</p>
+      <p>Ik koos <strong>Linux Mint</strong> omdat het bekend staat als een simpele, stabiele distributie die goed werkt op oudere of gewone laptops, en fijn is om mee te beginnen als je niet vaak met Linux werkt.</p>
+    </section>
+    <section class="card">
+      <h2>De laptop</h2>
+      <p>Ik gebruikte hiervoor niet mijn hoofdlaptop (waarop de Reachy-app draait), maar een tweede laptop, zodat mijn gewone werkomgeving ongemoeid bleef.</p>
+      <ul>
+        <li><strong>Model.</strong> HP Pavilion Laptop 15-cs3xxx</li>
+        <li><strong>Processor.</strong> Intel Core i5-1035G1 @ 1.00 GHz</li>
+        <li><strong>Geheugen.</strong> 8 GB RAM</li>
+        <li><strong>Besturingssysteem bij de test.</strong> Linux Mint, gedraaid vanaf live-USB</li>
+      </ul>
+      <figure class="figure-small">
+        <img src="sprint3/bios.jpg" alt="BIOS Setup Utility met productnaam HP Pavilion 15-cs3xxx, i5-1035G1 en 8 GB geheugen">
+        <figcaption>De BIOS bevestigt het model en de specificaties van de laptop.</figcaption>
+      </figure>
+    </section>
+    <section class="card">
+      <h2>Wat ik deed</h2>
+      <ol>
+        <li>Het Linux Mint-image gedownload van de officiële site.</li>
+        <li>Met <strong>balenaEtcher</strong> het image op een USB-stick geschreven (&ldquo;flashen&rdquo;), zodat ik er een opstartbare USB van maakte.</li>
+        <li>De laptop via de Boot Manager vanaf de USB opgestart.</li>
+        <li>In de live-sessie de wifi- en bluetooth-drivers bijgewerkt, zodat de ingebouwde wifi het goed deed.</li>
+        <li>Gecontroleerd dat de wifi-kaart werkte en de lamp kon zien, als voorbereiding op cloudcutter.</li>
+      </ol>
+      <div class="figure-row">
+        <figure>
+          <img src="sprint3/linuxmint-site.png" alt="De officiële Linux Mint-website met de downloadknop">
+          <figcaption>Het Linux Mint-image downloaden van de officiële site.</figcaption>
+        </figure>
+        <figure>
+          <img src="sprint3/balena-etcher.png" alt="balenaEtcher met de melding Flash Completed">
+          <figcaption>Met balenaEtcher het image op een USB-stick geschreven.</figcaption>
+        </figure>
+      </div>
+      <figure>
+        <img src="sprint3/mint-desktop.jpg" alt="Het Linux Mint-bureaublad in de live-sessie met een terminal open">
+        <figcaption>Linux Mint draaiend vanaf de live-USB, met een terminal open.</figcaption>
+      </figure>
+    </section>
+    <section class="card uitleg">
+      <h2>Wat ik eerst niet snapte</h2>
+      <p>Ik had nog niet eerder vanaf een USB een ander besturingssysteem opgestart, dus ik snapte eerst niet waarom de laptop de USB niet wilde starten. Ik dacht dat het aan de bootvolgorde lag, maar de echte oorzaak was Secure Boot: een beveiliging die alleen vertrouwde opstartbestanden toelaat. Toen ik de foutmelding over <code>mmx64.efi</code> opzocht, begreep ik dat de USB via een &ldquo;shim&rdquo; opstart en dat Secure Boot dat blokkeerde.</p>
+    </section>
+    <section class="card probleem">
+      <p><span class="label">Probleem.</span> Bij het opstarten van de USB kreeg ik een foutmelding (<code>Failed to open \EFI\BOOT\mmx64.efi</code>, MokManager faalt). Dat komt door Secure Boot.</p>
+      <figure class="figure-narrow">
+        <img src="sprint3/boot-error.jpg" alt="Opstartfout: Failed to open EFI BOOT mmx64.efi Not Found">
+        <figcaption>De opstartfout door Secure Boot.</figcaption>
+      </figure>
+    </section>
+    <section class="card oplossing">
+      <p><span class="label">Oplossing.</span> Ik heb in de BIOS Secure Boot uitgezet en de bootvolgorde aangepast zodat de laptop van de USB opstartte. Daarna startte Linux Mint wel gewoon op.</p>
+    </section>
+    <section class="card">
+      <h2>Wat ik hieruit leer</h2>
+      <p>Een live-USB is een handige manier om iets snel in Linux te testen zonder je eigen systeem te veranderen. Ik heb geleerd hoe je van buiten Windows naar een ander besturingssysteem opstart via de Boot Manager, dat Secure Boot een USB kan blokkeren, en dat je drivers (zeker wifi) soms eerst moet bijwerken voordat hardware goed werkt.</p>
+    </section>
+    <section class="card bronnen">
+      <h2>Bronnen</h2>
+      <ul>
+        <li>BoKSA, Operating Systems and Linux Basics (Linux basics). <a href="https://boksa.hbo-ict-hva.nl/profiles/security-specialist/knowledge/Foundation/Infrastructure/03-operating-systems-and-linux-basics/#4-linux-basics" style="color:#002ea3">boksa.hbo-ict-hva.nl &rarr; Operating Systems and Linux Basics</a></li>
+        <li>Linux Mint (officiële site). <a href="https://linuxmint.com/" style="color:#002ea3">https://linuxmint.com/</a></li>
+        <li>balenaEtcher, waarmee ik de USB maakte. <a href="https://etcher.balena.io/" style="color:#002ea3">https://etcher.balena.io/</a></li>
+        <li>tuya-cloudcutter, de reden dat ik Linux nodig had. <a href="https://github.com/tuya-cloudcutter/tuya-cloudcutter" style="color:#002ea3">https://github.com/tuya-cloudcutter/tuya-cloudcutter</a></li>
+        <li>Inspiratie. PewDiePie, &ldquo;I installed Linux (so should you)&rdquo; (YouTube). <a href="https://www.youtube.com/watch?v=pVI_smLgTY0" style="color:#002ea3">https://www.youtube.com/watch?v=pVI_smLgTY0</a></li>
+      </ul>
+    </section>
+
+    <div class="pagenav"><a href="sprint-3-lamp.html">← 4 Lamp testen</a><a href="sprint-3-cloudcutter.html">6 Cloudcutter →</a></div>
+  </main>
+</div>
+</body>
+</html>

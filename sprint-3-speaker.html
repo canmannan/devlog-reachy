@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevLog Sprint 3 - 9. Speaker (KALLSUP)</title>
+  <link rel="stylesheet" href="stylish.css">
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
+</head>
+<body class="devlog sprint2">
+<div class="s2-layout">
+  <nav class="s2-side">
+    <p class="s2-title">Sprint 3</p>
+      <a href="sprint-3.html">Overzicht</a>
+      <a href="sprint-3-documentatie.html">1 Documentatie</a>
+      <a href="sprint-3-fieldtesting.html">2 Field testing</a>
+      <a href="sprint-3-licht.html">3 Licht en stemming</a>
+      <a href="sprint-3-lamp.html">4 Lamp testen</a>
+      <a href="sprint-3-linux.html">5 Linux opzetten</a>
+      <a href="sprint-3-cloudcutter.html">6 Cloudcutter</a>
+      <a href="sprint-3-moodlight.html">7 Mood light</a>
+      <a href="sprint-3-evenement.html">8 Evenement</a>
+      <a href="sprint-3-speaker.html" class="actief">9 Speaker</a>
+      <a href="sprint-3-review.html">10 Sprint review</a>
+      <a class="s2-home" href="index.html">← Home</a>
+  </nav>
+  <main class="devlog-page">
+    <h1>9. Speaker (KALLSUP)</h1>
+    <p class="intro">Een eerste, losse test om Reachy ook met geluid op de stemming te laten reageren.</p>
+    <p class="datum">di 25 november 2026</p>
+
+    <section class="card">
+      <h2>Waarom</h2>
+      <p>Naast licht wil ik Reachy ook met geluid op de gemeten stemming laten reageren. Twee dagen voor de sprint review deed ik hier een eerste, losse test mee: een geluidje per stemming afspelen via een Bluetooth-speaker. Dit is nog geen onderdeel van het eindproduct, maar een verkenning. Het idee werk ik verder uit in Sprint 4.</p>
+    </section>
+    <section class="card">
+      <h2>De speaker</h2>
+      <p>Ik gebruikte de IKEA KALLSUP, een kleine draagbare Bluetooth-speaker.</p>
+      <ul>
+        <li><strong>Vermogen.</strong> 3 W totaal, één 1,8&quot; full-range driver</li>
+        <li><strong>Accu.</strong> Ongeveer 9 uur op 50% volume</li>
+        <li><strong>Verbinding.</strong> Bluetooth (audio), bereik minstens 10 m</li>
+        <li><strong>Formaat.</strong> 7 &times; 7 &times; 7,4 cm, ongeveer 0,2 kg</li>
+        <li><strong>Opladen.</strong> Via USB-C (adapter apart)</li>
+      </ul>
+      <p class="bronnen"><span class="label">Bron.</span> <a href="https://www.ikea.com/cz/en/p/kallsup-portable-bluetooth-speaker-white-60594159/" target="_blank" rel="noopener">IKEA, KALLSUP draagbare Bluetooth-speaker (productpagina)</a>.</p>
+    </section>
+    <section class="card">
+      <h2>Wat ik deed</h2>
+      <ol>
+        <li>De KALLSUP via Bluetooth aan mijn laptop gekoppeld.</li>
+        <li>Een klein testscript geschreven dat per stemming een eigen geluid genereert en afspeelt: een zachte lage toon bij kalm, een kort dubbel piepje bij neutraal, en een snellere, hogere afwisseling bij gestrest.</li>
+        <li>Het afspelen non-blocking gemaakt, zodat de rest van de code gewoon doorloopt terwijl het geluid speelt.</li>
+        <li>Getest wat er gebeurt als de speaker niet beschikbaar is, zodat een fout netjes wordt afgevangen in plaats van de boel te laten crashen.</li>
+      </ol>
+    </section>
+    <section class="card">
+      <h2>Resultaat</h2>
+      <p>De drie geluiden speelden goed af via de KALLSUP over Bluetooth, zonder dat de rest van het script blokkeerde. Ook het afvangen van een ontbrekende speaker werkte. Dit bevestigt dat een geluid-per-stemming haalbaar is als uitbreiding op de mood light.</p>
+    </section>
+    <section class="card">
+      <h2>Wat ik hieruit leer</h2>
+      <p>Een losse test als deze is een snelle manier om te checken of een idee technisch kan voordat ik er veel tijd in steek. Non-blocking afspelen en nette foutafhandeling zijn belangrijk als dit later in de Reachy-app moet meedraaien, net als bij de lamp. In Sprint 4 wil ik dit koppelen aan dezelfde stemming-logica als de mood light.</p>
+    </section>
+
+    <div class="pagenav"><a href="sprint-3-evenement.html">← 8 Evenement</a><a href="sprint-3-review.html">10 Sprint review →</a></div>
+  </main>
+</div>
+</body>
+</html>

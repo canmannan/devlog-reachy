@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevLog Sprint 3 - 7. Mood light in de app</title>
+  <link rel="stylesheet" href="stylish.css">
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
+</head>
+<body class="devlog sprint2">
+<div class="s2-layout">
+  <nav class="s2-side">
+    <p class="s2-title">Sprint 3</p>
+      <a href="sprint-3.html">Overzicht</a>
+      <a href="sprint-3-documentatie.html">1 Documentatie</a>
+      <a href="sprint-3-fieldtesting.html">2 Field testing</a>
+      <a href="sprint-3-licht.html">3 Licht en stemming</a>
+      <a href="sprint-3-lamp.html">4 Lamp testen</a>
+      <a href="sprint-3-linux.html">5 Linux opzetten</a>
+      <a href="sprint-3-cloudcutter.html">6 Cloudcutter</a>
+      <a href="sprint-3-moodlight.html" class="actief">7 Mood light</a>
+      <a href="sprint-3-evenement.html">8 Evenement</a>
+      <a href="sprint-3-speaker.html">9 Speaker</a>
+      <a href="sprint-3-review.html">10 Sprint review</a>
+      <a class="s2-home" href="index.html">← Home</a>
+  </nav>
+  <main class="devlog-page">
+    <h1>7. Mood light in de app</h1>
+    <p class="intro">De lamp laten meereageren op de gemeten stemming, ingebouwd in de Reachy-app.</p>
+    <p class="datum">wo 26 november 2026</p>
+
+    <section class="card">
+      <h2>Waarom</h2>
+      <p>Met de lokale sleutel kon ik de lamp lokaal aansturen via <code>tinytuya</code>, zonder dat elk commando over het internet naar de Tuya-cloud gaat. De volgende stap was dit koppelen aan de robot: de lamp moet de stemming laten zien die Reachy uit de ademhaling afleidt. Ik wilde dat dit in dezelfde app draait als de bestaande presets, zodat het met de robot meebeweegt in plaats van een los scriptje te zijn.</p>
+    </section>
+    <section class="card">
+      <h2>Hoe het werkt</h2>
+      <p>De mood light leest dezelfde ademhalingsdata als de robot en vertaalt die naar een stemming. Elke stemming heeft een eigen kleur, helderheid en effect. Tussen stemmingen gaat de lamp vloeiend over, zodat het niet schokkerig wisselt.</p>
+      <table class="moodtable">
+        <tr><th>Stemming</th><th>Kleur</th><th>Effect</th></tr>
+        <tr><td>Kalm</td><td><span class="swatch" style="background:#6aa0ff"></span>Zacht blauw</td><td>Langzaam ademend</td></tr>
+        <tr><td>Neutraal</td><td><span class="swatch" style="background:#bfe6c6"></span>Wit / groen</td><td>Rustig aan</td></tr>
+        <tr><td>Gestrest</td><td><span class="swatch" style="background:#ff5a3c"></span>Oranje / rood</td><td>Snellere puls</td></tr>
+        <tr><td>Geen data</td><td><span class="swatch" style="background:#6b6b6b"></span>Gedimd</td><td>Zacht aan als terugval</td></tr>
+      </table>
+    </section>
+    <section class="card">
+      <h2>Wat ik deed</h2>
+      <ol>
+        <li>De lamp lokaal aangestuurd met <code>tinytuya</code> (device-ID, lokaal IP en de lokale sleutel uit een <code>.env</code>-bestand, dat niet in Git terechtkomt).</li>
+        <li>Een aparte service (<code>mood_light_service</code>) geschreven die op de achtergrond meedraait in de Reachy-app, de ademhaling uitleest, naar een stemming vertaalt en de lamp bijstuurt.</li>
+        <li>De service aan de app gekoppeld zodat hij reageert op dezelfde knoppen als de bestaande mirror-presets. Zo kan ik elke stemming ook los van de live sensor laten zien.</li>
+        <li>De overgangen en snelheid afgesteld, zodat de lamp vloeiend wisselt en de commando's de lamp niet overbelasten.</li>
+      </ol>
+      <figure class="figure-narrow">
+        <img src="sprint3/tinytuya-scan.png" alt="tinytuya scan die de lamp vindt op het lokale netwerk">
+        <figcaption>Met <code>tinytuya scan</code> vond ik de lamp op het netwerk. Zonder de lokale sleutel kon ik 'm nog niet uitlezen (&ldquo;DEVICE KEY required&rdquo;).</figcaption>
+      </figure>
+    </section>
+    <section class="card">
+      <h2>Demo</h2>
+      <p>Dit is de demo die ik op de sprint review liet zien: de lamp wisselt van kleur per stemming.</p>
+      <video controls playsinline preload="metadata" width="420">
+        <source src="sprint3/mood-light-demo.mp4" type="video/mp4">
+        Je browser kan deze video niet afspelen.
+      </video>
+    </section>
+    <section class="card probleem">
+      <p><span class="label">Probleem.</span> De lamp pulseerde soms te fel (de helderheid ging boven het maximum uit) en de app kon de lampcapaciteiten eerst niet uitlezen, waardoor kleuren niet werkten.</p>
+    </section>
+    <section class="card oplossing">
+      <p><span class="label">Oplossing.</span> Ik begrensde de helderheid netjes binnen het toegestane bereik en liet de app eerst de status van de lamp ophalen voordat hij kleuren stuurt. Daarna werkten de kleuren en de puls wél goed.</p>
+    </section>
+    <section class="card">
+      <h2>Wat ik hieruit leer</h2>
+      <p>Een losse test werkend krijgen is één ding, maar iets netjes laten meedraaien in een bestaande app vraagt om op de juiste plek in te haken en rekening te houden met timing (de lamp accepteert maar één verbinding tegelijk en kan niet te snel commando's krijgen). Het koppelen aan de bestaande presetknoppen maakte het ook makkelijk om te demonstreren zonder de sensor om te hoeven doen.</p>
+    </section>
+    <section class="card bronnen">
+      <h2>Bronnen</h2>
+      <ul>
+        <li>tinytuya, de library waarmee ik de lamp lokaal aanstuur. <a href="https://github.com/jasonacox/tinytuya" style="color:#002ea3">https://github.com/jasonacox/tinytuya</a></li>
+        <li>python-dotenv, om de lokale sleutel uit een <code>.env</code>-bestand te laden. <a href="https://github.com/theskumar/python-dotenv" style="color:#002ea3">https://github.com/theskumar/python-dotenv</a></li>
+        <li>De ademhalingsdata die de mood light gebruikt, komt uit de ademsensor &mdash; zie mijn documentatie: <a href="https://studio.dev.hihva.nl/dark-tech/projects/2026-2027-semester-1/when-robots-know-your-body/technical/environments/breathing/setup/hardware/" style="color:#002ea3">Hardware</a> en <a href="https://studio.dev.hihva.nl/dark-tech/projects/2026-2027-semester-1/when-robots-know-your-body/technical/environments/breathing/setup/software/" style="color:#002ea3">Software</a>.</li>
+      </ul>
+    </section>
+
+    <div class="pagenav"><a href="sprint-3-cloudcutter.html">← 6 Cloudcutter</a><a href="sprint-3-evenement.html">8 Evenement →</a></div>
+  </main>
+</div>
+</body>
+</html>

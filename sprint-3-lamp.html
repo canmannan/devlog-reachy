@@ -20,48 +20,73 @@
       <a href="sprint-3-fieldtesting.html">2 Field testing</a>
       <a href="sprint-3-licht.html">3 Licht en stemming</a>
       <a href="sprint-3-lamp.html" class="actief">4 Lamp testen</a>
+      <a href="sprint-3-linux.html">5 Linux opzetten</a>
+      <a href="sprint-3-cloudcutter.html">6 Cloudcutter</a>
+      <a href="sprint-3-moodlight.html">7 Mood light</a>
+      <a href="sprint-3-evenement.html">8 Evenement</a>
+      <a href="sprint-3-speaker.html">9 Speaker</a>
+      <a href="sprint-3-review.html">10 Sprint review</a>
       <a class="s2-home" href="index.html">← Home</a>
   </nav>
   <main class="devlog-page">
     <h1>4. De lamp testen</h1>
-    <p class="intro">Ik wilde weten of een echte lamp de kleuren en de snelheid aankan.</p>
-    <p class="datum">wo 18 november 2026</p>
+    <p class="intro">Hoe ik van een idee met het team naar een echte, werkende mood-light kwam.</p>
+    <p class="datum">11 t/m 27 november 2026</p>
 
     <section class="card">
       <h2>Waarom</h2>
-      <p>Ik wilde testen of een echte lamp de lichtstanden uit mijn onderzoek aankan, vooral de kleuren en de snelheid waarmee hij reageert over wifi. Als hij te langzaam is, kan hij bijvoorbeeld niet met de ademhaling meebewegen.</p>
+      <p>Tijdens Sprint 2, op het Society Festival (5.0), gaf Claar feedback over hoe ons idee meer &ldquo;dark&rdquo; kon worden, met als voorbeeld het gebruiken van de camera's van Reachy. Dat bracht mij op mijn eigen idee: wat als we externe hardware koppelen om de gebruiker een beter idee (gevoel) te geven? Dit idee was ook een beetje geïnspireerd door <a href="https://www.youtube.com/watch?v=A_BlNA7bBxo" target="_blank" rel="noopener">&ldquo;I Built A Surgery Robot&rdquo; van Michael Reeves</a>, waarin hij een robotarm bouwt en er losse, externe hardware (zoals een mes) aan koppelt om een extra functie te geven &mdash; voor de grap toegepast als &ldquo;chirurgie&rdquo; op een ananas, niet serieus bedoeld als medisch project. Die gedachte, losse externe hardware aan een robot koppelen voor een extra functie, nam ik mee naar ons project. Op dinsdag 10 november brainstormde ik dit verder met mijn teamgenoten via Microsoft Whiteboard, en op 17 november pitchte ik het aan Bin. Hij vond het een erg goed idee en stelde zelf voor om bijvoorbeeld een LED-strip in Reachy's torso te verwerken, of een flexibel Arduino-display in de vorm van een hart op zijn torso te plakken. Dat nam ik mee voor Sprint 4. Na overleg met Rio koos ik ervoor om deze sprint eerst te focussen op het werkend krijgen van de techniek zelf, met een losse slimme lamp in plaats van een LED-strip of display.</p>
+      <p class="bronnen"><span class="label">Bronnen.</span> Reeves, M. (2020). <a href="https://www.youtube.com/watch?v=A_BlNA7bBxo" target="_blank" rel="noopener">I Built A Surgery Robot</a> [video]. YouTube. Zie ook: <a href="https://hackaday.com/2020/05/07/surgery-robot-is-a-real-cut-up" target="_blank" rel="noopener">Hackaday, &ldquo;Surgery Robot Is A Real Cut Up&rdquo;</a>. Brainstorm-bord: Microsoft Whiteboard (teambord, 10 november 2026).</p>
     </section>
     <section class="card">
       <h2>Wat ik deed</h2>
       <ol>
-        <li>Ik testte de lamp (LSC 970714 AL-f20c) eerst met de Smart Life app. De kleuren zien er goed uit. Wit wordt niet helemaal wit, er blijft een tint in zitten.</li>
-        <li>Ik wilde de lamp met een script aansturen en de responstijd meten. Met <code>tinytuya</code> vond de scan de lamp op mijn netwerk.</li>
-        <li>Voor de lokale sleutel heb je een Tuya IoT project nodig. Mijn account koppelen lukte niet.</li>
-        <li>Ik koos daarom voor een andere meting. Hoe snel de lamp een verbinding accepteert.</li>
+        <li>Op woensdag en donderdag 11 en 12 november schreef ik het idee uit als user story op GitLab (&ldquo;Reachy Mini controls an LED via the ESP32&rdquo;), met toen nog een ESP32 die een LED aanstuurt op basis van de gemeten mood. Dit was de eerste concrete uitwerking van het idee uit mijn brainstorm met het team op 10 november.</li>
+        <li>Ik testte de lamp (LSC 970714 AL-f20c) eerst met de Smart Life app. De kleuren zien er goed uit; wit wordt niet helemaal wit, er blijft een tint in zitten.</li>
+        <li>Op zaterdag en zondag 14 en 15 november deed ik een speed/latency-test op de lamp. Omdat ik nog geen lokale sleutel had (de Tuya-koppeling gaf een datacenter-mismatch) en de lamp ping negeert, mat ik in plaats daarvan hoeveel tijd een TCP-verbinding naar poort 6668 van de lamp kost, 20 keer achter elkaar in PowerShell.</li>
+        <li>Mijn eerste plan was de lamp helemaal loskoppelen van de Tuya-cloud met <code>tuya-cloudcutter</code>, zodat ik 'm volledig lokaal kon aansturen zonder account. Dit lukte niet: de exploit zelf werkte wel, maar de lamp weigerde steeds de nieuwe configuratie na de herstart. De firmware van deze lamp blijkt hiertegen gepatcht te zijn.</li>
+        <li>Ik koos daarom voor de officiële route via het Tuya IoT Developer Platform: mijn Smart Life-account koppelen aan een Cloud Project om zo de lokale sleutel (local key) van de lamp op te vragen. Na een paar pogingen (een eerste project kreeg een datacenter-mismatch) lukte dit met een nieuw project.</li>
+        <li>Met de lokale sleutel kon ik de lamp aansturen via <code>tinytuya</code>, zonder dat elk commando over het internet naar de Tuya-cloud hoeft.</li>
+        <li>Ik bouwde een mood-light service die de ademhalingsdata omzet naar een kleur en helderheid (kalm, neutraal, gestrest, geen data) en die ingebouwd is in de Reachy-app zelf, zodat de lamp meereageert op dezelfde knoppen als de bestaande mirror-presets.</li>
       </ol>
     </section>
     <section class="card probleem">
-      <p><span class="label">Probleem.</span> De koppeling met het Tuya-project mislukte met de melding dat de datacenters niet overeenkomen, dus ik kreeg geen lokale sleutel. Ping werkte ook niet, omdat de lamp ping negeert.</p>
+      <p><span class="label">Probleem.</span> De cloudcutter-exploit loskoppelen van de cloud mislukte steeds, en mijn eerste Tuya-project gaf een datacenter-mismatch waardoor ik geen lokale sleutel kreeg.</p>
     </section>
     <section class="card oplossing">
-      <p><span class="label">Oplossing.</span> Ik mat de tijd die een TCP-verbinding naar poort 6668 van de lamp kost, 20 keer achter elkaar in PowerShell.</p>
+      <p><span class="label">Oplossing.</span> Ik liet het loskoppelen via cloudcutter los en gebruikte in plaats daarvan de officiële Tuya IoT-route om de lokale sleutel op te vragen. Een nieuw Cloud Project aanmaken loste de datacenter-mismatch op. Via de API Explorer (&ldquo;Query Device Details&rdquo;) vroeg ik met het device-ID de gegevens van de lamp op, waaronder de lokale sleutel.</p>
+      <figure>
+        <img src="sprint3/tuya-api-explorer.png" alt="Tuya IoT API Explorer met Query Device Details en het ingevulde device-ID">
+        <figcaption>De Tuya IoT API Explorer, waarmee ik de details (en de lokale sleutel) van de lamp opvroeg.</figcaption>
+      </figure>
+    </section>
+    <section class="card">
+      <h2>Specificaties van de lamp</h2>
+      <p>De lamp is een LSC Smart Connect (Action, productcode 2578539), een E27-lamp met RGB en instelbaar wit (2700&ndash;6500K), 9,4 W / 806 lumen, 220&ndash;240V bij 50/60Hz, verbonden via wifi (2,4 GHz) met een Tuya BK7231-chip erin, en een opgegeven levensduur van circa 15.000 uur.</p>
+      <p class="bronnen"><span class="label">Bron.</span> <a href="https://action.com/globalassets/pdf/conformiteitsverklaringen/2578539_product_datasheet_lsc_smart_led_lamp.pdf" target="_blank" rel="noopener">Action, productdatasheet LSC Smart LED Lamp (productcode 2578539)</a>.</p>
     </section>
     <section class="card">
       <h2>Resultaten</h2>
-      <p>Alle 20 verbindingen lukten.</p><ul>
-        <li>Gemiddeld 64,6 ms</li>
-        <li>Kortste 9 ms</li>
-        <li>Langste 1032 ms</li>
-      </ul>
-      <p>Dit meet alleen de verbinding, niet hoe snel de kleur echt verandert. [Waar testte je, en hoe ver van de router?]</p>
+      <p>De 20 TCP-verbindingstests (14&ndash;15 november) lukten allemaal: gemiddeld 64,6 ms, kortste 9 ms, langste 1032 ms. Dit meet alleen hoe snel de lamp een verbinding accepteert, niet hoe snel de kleur echt verandert.</p>
+      <p>Nadat ik later wel een lokale sleutel kreeg, reageert de lamp nu lokaal (niet via internet) op de gemeten ademhaling: rustige, zachte kleuren bij kalme ademhaling en snellere, fellere pulsen bij stress, met vloeiende overgangen ertussen. Via de bestaande mirror-presetknoppen in de app kan ik dit ook los van de live sensor demonstreren.</p>
     </section>
     <section class="card">
       <h2>Wat ik hieruit leer</h2>
-      <p>Het gemiddelde is laag, maar de langste meting duurt ruim een seconde. Voor een lamp die met de ademhaling meebeweegt is dat een risico. [Eigen conclusie.]</p>
-      <p>Ik meet de echte reactietijd van de kleur nog niet. Dat kan met een filmpje of met een script zodra ik de lokale sleutel heb.</p>
+      <p>De &ldquo;coole&rdquo; oplossing (de lamp los van de cloud) was niet haalbaar door de gepatchte firmware, maar de officiële route bleek uiteindelijk net zo goed te werken voor lokale besturing. Volgend keer start ik sneller met de officiële/documentatie-route in plaats van eerst tijd te steken in een exploit.</p>
+    </section>
+    <section class="card bronnen">
+      <h2>Bronnen</h2>
+      <ul>
+        <li>BoKSA, Reading Datasheets &mdash; hoe je het nuttige uit een datasheet haalt. <a href="https://boksa.hbo-ict-hva.nl/profiles/embedded-robotica-engineer/knowledge/prototyping/reading-datasheets/" style="color:#002ea3">boksa.hbo-ict-hva.nl &rarr; Reading Datasheets</a></li>
+        <li>Action, productdatasheet LSC Smart LED Lamp (productcode 2578539). <a href="https://action.com/globalassets/pdf/conformiteitsverklaringen/2578539_product_datasheet_lsc_smart_led_lamp.pdf" style="color:#002ea3">datasheet (PDF)</a></li>
+        <li>Tuya IoT Developer Platform, waar ik de lokale sleutel opvroeg. <a href="https://iot.tuya.com" style="color:#002ea3">https://iot.tuya.com</a></li>
+        <li>tinytuya, de Python-library waarmee ik de lamp lokaal aanstuur. <a href="https://github.com/jasonacox/tinytuya" style="color:#002ea3">https://github.com/jasonacox/tinytuya</a></li>
+        <li>tuya-cloudcutter (de exploit-tool die ik eerst probeerde). <a href="https://github.com/tuya-cloudcutter/tuya-cloudcutter" style="color:#002ea3">https://github.com/tuya-cloudcutter/tuya-cloudcutter</a></li>
+        <li>OpenBeken-wiki over de BK7231-chip die in de lamp zit. <a href="https://github.com/openshwprojects/OpenBK7231T_App/wiki/BK7231T" style="color:#002ea3">BK7231T (wiki)</a></li>
+      </ul>
     </section>
 
-    <div class="pagenav"><a href="sprint-3-licht.html">← 3 Licht en stemming</a><span></span></div>
+    <div class="pagenav"><a href="sprint-3-licht.html">← 3 Licht en stemming</a><a href="sprint-3-linux.html">5 Linux opzetten →</a></div>
   </main>
 </div>
 </body>

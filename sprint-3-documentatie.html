@@ -20,6 +20,12 @@
       <a href="sprint-3-fieldtesting.html">2 Field testing</a>
       <a href="sprint-3-licht.html">3 Licht en stemming</a>
       <a href="sprint-3-lamp.html">4 Lamp testen</a>
+      <a href="sprint-3-linux.html">5 Linux opzetten</a>
+      <a href="sprint-3-cloudcutter.html">6 Cloudcutter</a>
+      <a href="sprint-3-moodlight.html">7 Mood light</a>
+      <a href="sprint-3-evenement.html">8 Evenement</a>
+      <a href="sprint-3-speaker.html">9 Speaker</a>
+      <a href="sprint-3-review.html">10 Sprint review</a>
       <a class="s2-home" href="index.html">← Home</a>
   </nav>
   <main class="devlog-page">
@@ -35,8 +41,8 @@
       <h2>Wat ik deed</h2>
       <ol>
         <li>Ik bekeek de pagina's van de pulssensor van Rio en nam de opbouw als voorbeeld, met de &ldquo;API &amp; Integration&rdquo; pagina als sjabloon.</li>
-        <li>Ik schreef de <strong>Hardware</strong> pagina opnieuw. De riem, hoe hij over Bluetooth praat (service FFE0, characteristic FFE1, pakketten van 5 bytes) en hoe de ESP32 hem uitleest.</li>
-        <li>Ik schreef de <strong>Software</strong> pagina voor de firmware. Thonny installeren, MicroPython op de ESP32 zetten, wifi instellen, het script uploaden en de uitvoer in de Shell controleren.</li>
+        <li>Ik schreef de <a href="https://studio.dev.hihva.nl/dark-tech/projects/2026-2027-semester-1/when-robots-know-your-body/technical/environments/breathing/setup/hardware/" target="_blank" rel="noopener"><strong>Hardware</strong></a> pagina opnieuw. De riem, hoe hij over Bluetooth praat (service FFE0, characteristic FFE1, pakketten van 5 bytes) en hoe de ESP32 hem uitleest.</li>
+        <li>Ik schreef de <a href="https://studio.dev.hihva.nl/dark-tech/projects/2026-2027-semester-1/when-robots-know-your-body/technical/environments/breathing/setup/software/" target="_blank" rel="noopener"><strong>Software</strong></a> pagina voor de firmware. Thonny installeren, MicroPython op de ESP32 zetten, wifi instellen, het script uploaden en de uitvoer in de Shell controleren.</li>
         <li>Ik maakte de <strong>API &amp; Integration</strong> pagina. Het WebSocket-adres, het berichtformaat, hoe de waarden worden berekend en hoe de Reachy-app ze ontvangt, ook met de mock zonder riem.</li>
         <li>Ik verwees vanaf elke pagina naar de andere, zodat de volgorde duidelijk is.</li>
       </ol>
@@ -60,7 +66,14 @@
     <section class="card">
       <h2>Wat ik hieruit leer</h2>
       <p>Documentatie veroudert snel als het systeem verandert. Een duidelijke volgorde en één plek per onderwerp maken het makkelijker om bij te houden. Ik controleer nu na elke grote wijziging of de pagina's nog kloppen.</p>
-      <p>[Eigen conclusie, wat vond je lastig of nuttig?]</p>
+      <p>Wat ik lastig vond was dat ik de pagina &ldquo;Software&rdquo; van Rio eerst verkeerd opvatte (ik dacht dat het over de app ging, maar het ging over de firmware). Door het na te vragen en de opbouw van een bestaande pagina als sjabloon te nemen, kon ik het alsnog goed en consistent opzetten. Nuttig vond ik vooral dat het opnieuw opschrijven me dwong om zelf weer precies te snappen hoe de riem, de ESP32 en de Reachy-app samenwerken.</p>
+    </section>
+    <section class="card bronnen">
+      <h2>Lees de documentatie</h2>
+      <ul>
+        <li>Hardware (ademsensor). <a href="https://studio.dev.hihva.nl/dark-tech/projects/2026-2027-semester-1/when-robots-know-your-body/technical/environments/breathing/setup/hardware/" style="color:#002ea3">studio.dev.hihva.nl &rarr; Breathing / Hardware</a></li>
+        <li>Software (firmware). <a href="https://studio.dev.hihva.nl/dark-tech/projects/2026-2027-semester-1/when-robots-know-your-body/technical/environments/breathing/setup/software/" style="color:#002ea3">studio.dev.hihva.nl &rarr; Breathing / Software</a></li>
+      </ul>
     </section>
 
     <div class="pagenav"><a href="sprint-3.html">← Overzicht</a><a href="sprint-3-fieldtesting.html">2 Field testing →</a></div>

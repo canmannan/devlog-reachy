@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevLog Sprint 3 - 6. Cloudcutter</title>
+  <link rel="stylesheet" href="stylish.css">
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
+</head>
+<body class="devlog sprint2">
+<div class="s2-layout">
+  <nav class="s2-side">
+    <p class="s2-title">Sprint 3</p>
+      <a href="sprint-3.html">Overzicht</a>
+      <a href="sprint-3-documentatie.html">1 Documentatie</a>
+      <a href="sprint-3-fieldtesting.html">2 Field testing</a>
+      <a href="sprint-3-licht.html">3 Licht en stemming</a>
+      <a href="sprint-3-lamp.html">4 Lamp testen</a>
+      <a href="sprint-3-linux.html">5 Linux opzetten</a>
+      <a href="sprint-3-cloudcutter.html" class="actief">6 Cloudcutter</a>
+      <a href="sprint-3-moodlight.html">7 Mood light</a>
+      <a href="sprint-3-evenement.html">8 Evenement</a>
+      <a href="sprint-3-speaker.html">9 Speaker</a>
+      <a href="sprint-3-review.html">10 Sprint review</a>
+      <a class="s2-home" href="index.html">← Home</a>
+  </nav>
+  <main class="devlog-page">
+    <h1>6. Cloudcutter</h1>
+    <p class="intro">Een poging om de lamp los te koppelen van de Tuya-cloud met een exploit-tool.</p>
+    <p class="datum">di 25 t/m wo 26 november 2026</p>
+
+    <section class="card uitleg">
+      <h2>Uitleg. Wat is cloudcutter</h2>
+      <p>Veel goedkope slimme lampen gebruiken een Tuya-chip (hier een BK7231). <code>tuya-cloudcutter</code> maakt gebruik van een kwetsbaarheid in die chip om de lamp los te koppelen van de Tuya-cloud, of om er eigen firmware op te zetten. Als dat lukt, kun je de lamp volledig lokaal aansturen zonder account en zonder dat commando's over het internet gaan.</p>
+    </section>
+    <section class="card">
+      <h2>Wat ik deed</h2>
+      <ol>
+        <li><code>tuya-cloudcutter</code> van GitHub gecloned en de requirements geïnstalleerd (de tool draait in een Docker-container).</li>
+        <li>De lamp in AP-modus gezet (langzaam laten knipperen) en het script laten scannen naar het netwerk van de lamp, <code>SmartLife-E6D2</code>.</li>
+        <li>Verschillende firmware- en profiel-combinaties geprobeerd: LSC <code>970724</code> (2.9.16), <code>970719</code> (2.9.27 en 2.9.6), en via de firmwareversie-route <code>oem_bk7231s_light3_common_xhr</code> en <code>oem_bk7231s_light_ty_oldDp</code>.</li>
+        <li>Als laatste geprobeerd om in plaats van loskoppelen eigen firmware (OpenBeken) naar de lamp te flashen, omdat dat dezelfde eerste stap gebruikt maar een ander laatste stapje heeft.</li>
+      </ol>
+      <div class="figure-row">
+        <figure>
+          <img src="sprint3/cloudcutter-clone.jpg" alt="Terminal waarin tuya-cloudcutter van GitHub wordt gecloned">
+          <figcaption>tuya-cloudcutter clonen van GitHub in de terminal.</figcaption>
+        </figure>
+        <figure>
+          <img src="sprint3/cloudcutter-firmware.png" alt="Cloudcutter met de lijst firmwareprofielen en het scannen naar SmartLife-E6D2">
+          <figcaption>De lijst met firmwareprofielen; rechts scant het script naar de lamp-AP.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="card uitleg">
+      <h2>Wat ik eerst niet snapte</h2>
+      <p>In het begin snapte ik niet waarom de exploit steeds &ldquo;half&rdquo; lukte: het eerste contact met de lamp ging goed, maar daarna gebeurde er niets. Ik dacht eerst dat ik het verkeerde firmwareprofiel koos, dus probeerde ik er meerdere. Pas toen elk profiel exact hetzelfde deed, begreep ik dat het niet aan mijn keuze lag maar aan de lamp zelf: de firmware laat de laatste stap simpelweg niet toe.</p>
+    </section>
+    <section class="card">
+      <h2>Hoe het eruitzag</h2>
+      <p>Een korte opname van de lamp tijdens het werken aan de lokale besturing.</p>
+      <video controls playsinline preload="metadata" width="420">
+        <source src="sprint3/lamp-lokaal-besturen.mp4" type="video/mp4">
+        Je browser kan deze video niet afspelen.
+      </video>
+    </section>
+    <section class="card probleem">
+      <p><span class="label">Probleem.</span> Tijdens het scannen bleef het scanproces in de container soms hangen (de wifi-scan liep vast op 99% CPU), waardoor het script niet verder kon.</p>
+    </section>
+    <section class="card oplossing">
+      <p><span class="label">Oplossing.</span> Ik stopte het vastgelopen scanproces handmatig, zodat het script opnieuw een verse scan deed en wél doorliep. Dit moest ik bij bijna elke poging opnieuw doen.</p>
+    </section>
+    <section class="card probleem">
+      <p><span class="label">Probleem.</span> Bij alle vijf de pogingen hetzelfde patroon: het eerste contact met de lamp lukte (hij gaf gegevens terug zoals <code>auzkey</code> en <code>uuid</code>), maar na het herstarten nam de lamp de nieuwe instellingen nooit over en bleef hij gewoon zijn eigen netwerk uitzenden. Ook het flashen van OpenBeken faalde op precies dezelfde manier.</p>
+    </section>
+    <section class="card oplossing">
+      <p><span class="label">Oplossing.</span> Vijf keer exact dezelfde uitkomst is geen toeval: de firmware van deze lamp is gepatcht tegen deze kwetsbaarheid, dus cloudcutter is hier niet bruikbaar. Ik liet deze route los en pakte de officiële Tuya IoT-route weer op, die uiteindelijk wél een lokale sleutel gaf (zie <a href="sprint-3-lamp.html">4 Lamp testen</a>).</p>
+    </section>
+    <section class="card">
+      <h2>Wat ik hieruit leer</h2>
+      <p>De &ldquo;coole&rdquo; route kostte veel tijd en bleek achteraf niet haalbaar door de gepatchte firmware. Toch heb ik er veel van geleerd: een exploit-tool met Docker opzetten, werken met wifi en apparaten in AP-modus, en herkennen wanneer een herhaald patroon betekent dat iets structureel niet werkt in plaats van pech. Een volgende keer start ik eerder met de officiële of gedocumenteerde route en gebruik ik een exploit pas als dat echt niet anders kan.</p>
+    </section>
+    <section class="card bronnen">
+      <h2>Bronnen</h2>
+      <ul>
+        <li>tuya-cloudcutter (de exploit-tool). <a href="https://github.com/tuya-cloudcutter/tuya-cloudcutter" style="color:#002ea3">https://github.com/tuya-cloudcutter/tuya-cloudcutter</a></li>
+        <li>OpenBeken (OpenBK7231T_App), de alternatieve firmware die ik probeerde te flashen. <a href="https://github.com/openshwprojects/OpenBK7231T_App" style="color:#002ea3">https://github.com/openshwprojects/OpenBK7231T_App</a></li>
+        <li>OpenBeken-wiki over de BK7231-chip. <a href="https://github.com/openshwprojects/OpenBK7231T_App/wiki/BK7231T" style="color:#002ea3">https://github.com/openshwprojects/OpenBK7231T_App/wiki/BK7231T</a></li>
+      </ul>
+    </section>
+
+    <div class="pagenav"><a href="sprint-3-linux.html">← 5 Linux opzetten</a><a href="sprint-3-moodlight.html">7 Mood light →</a></div>
+  </main>
+</div>
+</body>
+</html>
