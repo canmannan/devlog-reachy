@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevLog Sprint 4 - 7. Externe cd-drive</title>
+  <link rel="stylesheet" href="stylish.css">
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
+</head>
+<body class="devlog sprint2">
+<div class="s2-layout">
+  <nav class="s2-side">
+    <p class="s2-title">Sprint 4</p>
+      <a href="sprint-4.html">Overzicht</a>
+      <a href="sprint-4-lichten.html">1 Lichten</a>
+      <a href="sprint-4-torso.html">2 Torso en 3D-print</a>
+      <a href="sprint-4-userstories.html">3 User stories en testen</a>
+      <a href="sprint-4-concept.html">4 Concept: aannames</a>
+      <a href="sprint-4-apparaten.html">5 Invoer en uitvoer</a>
+      <a href="sprint-4-git.html">6 Git en GitLab</a>
+      <a href="sprint-4-cd.html" class="actief">7 Externe cd-drive</a>
+      <a class="s2-home" href="index.html">← Home</a>
+  </nav>
+  <main class="devlog-page">
+    <h1>7. Externe cd-drive</h1>
+    <p class="intro">Een oude cd-drive weer aan de praat krijgen via USB.</p>
+    <p class="datum">vanaf 10 december 2026</p>
+
+    <section class="card">
+      <h2>Waarom</h2>
+      <p>Naast Reachy deed ik een zijproject met een oude cd-drive. Ik wilde mijn cd- en dvd-brander (een Sony slim dvd/cd-brander, AD-5590A, uit 2008, 5 V en 1,5 A) weer kunnen gebruiken, zodat hij niet als e-waste eindigt. Ik wilde er ook oude familiefoto&rsquo;s en drivers mee van cd&rsquo;s halen die nergens online beschikbaar zijn. De drive heeft een 50-pins IDE-aansluiting (JAE 50-pin slim) en geen USB, dus ik had een adapter nodig. Ik begon hieraan op 10 december.</p>
+    </section>
+    <section class="card">
+      <h2>Wat ik deed</h2>
+      <ol>
+        <li>Ik zocht een adapter van USB naar de 50-pins slim-aansluiting en bestelde die bij Kalea (Frankrijk). Dat kostte 18,90 euro, inclusief 5 euro verzending. Ik controleerde eerst of ze naar Nederland verzenden en of het IBAN en de bedrijfsnaam klopten voordat ik betaalde.</li>
+        <li>Ik las dat een gewone USB 2.0-poort maar 0,5 A geeft en de drive 5 V en 1,5 A vraagt. De adapter heeft daarom ook een aansluiting voor externe stroom (die zat volgens de productpagina niet bij de adapter).</li>
+        <li>De adapter heeft een grote USB type B-poort (de vierkante printerpoort). Die paste niet in de behuizing van de Sony. Ik besloot een stuk uit de behuizing te knippen in plaats van de poort eraf te solderen. Dat moet ik nog doen.</li>
+        <li>Ik haalde de drive uit de kast en sloot de adapter erop aan.</li>
+        <li>Ik testte de drive met een oude cd en kon de bestanden lezen. Op die cd stond oefensoftware uit 2002 (Muiswerk 4.0).</li>
+        <li>Nog te doen: de behuizing aanpassen, en daarna branden testen met een lege cd-r.</li>
+      </ol>
+      <div class="figure-row">
+        <figure><img src="sprint4/cd-doos.jpg" alt="De doos van de Sony DVDirect Express"><figcaption>De doos van de Sony DVDirect Express.</figcaption></figure>
+        <figure><img src="sprint4/cd-adapter-kabels.jpg" alt="De adapter met de kabels"><figcaption>De adapter met de meegeleverde kabels.</figcaption></figure>
+      </div>
+      <div class="figure-row">
+        <figure><img src="sprint4/cd-adapter-pcb.jpg" alt="Het printje van de adapter"><figcaption>Het printje van de adapter.</figcaption></figure>
+        <figure><img src="sprint4/cd-adapter-poorten.jpg" alt="De USB type B-poort en de stroomaansluiting op de adapter"><figcaption>De USB type B-poort en de aansluiting voor externe stroom.</figcaption></figure>
+      </div>
+      <div class="figure-row">
+        <figure><img src="sprint4/cd-adapter-knippen.jpg" alt="De adapter, een schaar en de metalen behuizing"><figcaption>Passen van de adapter bij de behuizing.</figcaption></figure>
+        <figure><img src="sprint4/cd-drive-adapter.jpg" alt="De drive met de adapter erop aangesloten"><figcaption>De drive met de adapter erop.</figcaption></figure>
+      </div>
+    </section>
+    <section class="card probleem">
+      <p><span class="label">Probleem.</span> De USB type B-poort van de adapter paste niet in de behuizing, en een USB-poort geeft te weinig stroom voor de drive.</p>
+    </section>
+    <section class="card oplossing">
+      <p><span class="label">Oplossing.</span> Ik knipte een stuk uit de behuizing zodat de poort er doorheen past. Voor de stroom is een 5V-voeding van minstens 2 A nodig, of een USB-naar-DC-kabel in een lader van minstens 2 A.</p>
+    </section>
+    <section class="card">
+      <h2>Resultaten</h2>
+      <p>De drive werkt met de adapter en leest een cd. De behuizing moet nog aangepast worden en branden heb ik nog niet getest.</p>
+    </section>
+    <section class="card">
+      <h2>Wat ik hieruit leer</h2>
+      <p>Controleer eerst het vermogen: een drive van 5 V en 1,5 A kan niet zomaar op USB. En test eerst alles voordat je aan de behuizing knipt, want terugzetten kan niet.</p>
+    </section>
+
+    <div class="pagenav"><a href="sprint-4-git.html">← 6 Git en GitLab</a><span></span></div>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevLog Sprint 4 - 1. Lichten: hartje en strip</title>
+  <link rel="stylesheet" href="stylish.css">
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
+</head>
+<body class="devlog sprint2">
+<div class="s2-layout">
+  <nav class="s2-side">
+    <p class="s2-title">Sprint 4</p>
+      <a href="sprint-4.html">Overzicht</a>
+      <a href="sprint-4-lichten.html" class="actief">1 Lichten</a>
+      <a href="sprint-4-torso.html">2 Torso en 3D-print</a>
+      <a href="sprint-4-userstories.html">3 User stories en testen</a>
+      <a href="sprint-4-concept.html">4 Concept: aannames</a>
+      <a href="sprint-4-apparaten.html">5 Invoer en uitvoer</a>
+      <a href="sprint-4-git.html">6 Git en GitLab</a>
+      <a href="sprint-4-cd.html">7 Externe cd-drive</a>
+      <a class="s2-home" href="index.html">← Home</a>
+  </nav>
+  <main class="devlog-page">
+    <h1>1. Lichten: hartje en strip</h1>
+    <p class="intro">Hoe ik het hartje en de strip aan de praat kreeg met een Arduino Nano ESP32.</p>
+    <p class="datum">13 t/m 18 december 2026</p>
+
+    <section class="card">
+      <h2>Waarom</h2>
+      <p>Op 17 november stelde Bin voor om een LED-strip in Reachy's torso te verwerken, of een flexibel display in de vorm van een hart op zijn torso. In Sprint 3 testte ik alleen met een losse lamp. Nu wil ik het licht echt in de robot krijgen: de strip in de nek laat de ademhaling zien en het hartje klopt op de hartslag. Bij beide laat de kleur de stemming zien.</p>
+    </section>
+    <section class="card">
+      <h2>De onderdelen</h2>
+      <ul>
+        <li><strong>WS2812B ledstrip</strong>, dun, voor in de nek (besteld bij Tinytronics).</li>
+        <li><strong>Flexibel 8x8 LED-paneel</strong> van 80 x 80 mm (WS2812B), voor het hartje. Kostte ongeveer 13 euro.</li>
+        <li><strong>Arduino Nano ESP32</strong>, die ik al had.</li>
+        <li><strong>Weerstand van 330 &Omega;</strong> voor in de datalijn (had ik al) en een <strong>condensator van 1000 &micro;F, 25 V</strong> (besteld).</li>
+      </ul>
+      <p class="bronnen"><span class="label">Bron.</span> <a href="https://www.tinytronics.nl/en/lighting/matrix/ws2812b-digitale-5050-rgb-led-matrix-8x8-flexible" target="_blank" rel="noopener">Tinytronics, WS2812B LED-matrix 8x8 flexibel</a>.</p>
+    </section>
+    <section class="card uitleg">
+      <h2>Uitleg. Wat is een WS2812B (NeoPixel)</h2>
+      <p>Bij een WS2812B heeft elke LED een eigen kleine chip. Je stuurt alle LEDs aan via een enkele datadraad. De voeding is 5 V. Het hartje kan maximaal ongeveer 2,3 A trekken (ongeveer 36 mA per LED). Dat is meer dan een USB-poort veilig kan geven, dus op USB moet de helderheid laag blijven. De Nano werkt met 3,3 V op de datalijn, en dat bleek genoeg om het hartje aan te sturen.</p>
+    </section>
+    <section class="card">
+      <div class="figure-row">
+        <figure><img src="sprint4/hartje-voorkant.jpg" alt="Het 8x8 LED-paneel van voren"><figcaption>Het hartje (8x8 paneel) van voren.</figcaption></figure>
+        <figure><img src="sprint4/hartje-achterkant.jpg" alt="De achterkant van het paneel met de pads en draden"><figcaption>De achterkant met de draden (5V, GND en data).</figcaption></figure>
+      </div>
+      <div class="figure-row">
+        <figure><img src="sprint4/strip-rol.jpg" alt="De WS2812B ledstrip op de rol"><figcaption>De ledstrip op de rol.</figcaption></figure>
+        <figure><img src="sprint4/opstelling-breadboard.jpg" alt="Twee borden op een breadboard met het paneel ernaast"><figcaption>Mijn testopstelling: de Nano en de gewone ESP32 op een breadboard.</figcaption></figure>
+      </div>
+    </section>
+    <section class="card">
+      <h2>Wat ik deed</h2>
+      <ol>
+        <li>Ik probeerde het hartje aan te sturen met de Arduino Nano ESP32. De upload lukte niet meer (zie probleem 1).</li>
+        <li>Op zondag 13 december testte ik het hartje op een gewone ESP32 (ESP-WROOM-32) met MicroPython in Thonny, op GPIO23. Daar werkte het meteen.</li>
+        <li>Daarna ging ik terug naar de Nano ESP32, ook met MicroPython in Thonny. In MicroPython gebruik je het GPIO-nummer en niet het D-nummer: D5 op de Nano is GPIO8, dus <code>Pin(8)</code>. Eerst gebruikte ik <code>Pin(23)</code> en dat gaf <code>ValueError: invalid pin</code>, want de Nano heeft geen GPIO23.</li>
+        <li>Ik testte hoe fel het hartje kan en hoe snel de kleuren kunnen wisselen. De helderheid regel je met de RGB-waardes (0 tot 255).</li>
+        <li>Ik maakte een plan voor de bekabeling en de stroom in de torso (zie hieronder).</li>
+      </ol>
+    </section>
+    <section class="card probleem">
+      <p><span class="label">Probleem 1.</span> De Nano ESP32 liet zich niet meer programmeren (DFU-fouten). In Windows kwam het bord ook voor als een ander apparaat (&ldquo;ozobot&rdquo;).</p>
+    </section>
+    <section class="card oplossing">
+      <p><span class="label">Oplossing.</span> Ik herstelde de bootloader volgens de handleiding van Arduino: een draadje tussen B1 en GND, op RST drukken, de programmer op Esptool zetten en &ldquo;Upload Using Programmer&rdquo; gebruiken. De naam &ldquo;ozobot&rdquo; bleek de USB-poort van de ESP32 zelf te zijn die Windows verkeerd noemde.</p>
+      <p class="bronnen"><span class="label">Bron.</span> <a href="https://support.arduino.cc/hc/en-us/articles/9810414060188-Reset-the-Arduino-bootloader-on-the-Nano-ESP32" target="_blank" rel="noopener">Arduino Help, Reset the Arduino bootloader on the Nano ESP32</a>.</p>
+    </section>
+    <section class="card probleem">
+      <p><span class="label">Probleem 2.</span> Mijn multimeter gaf onmogelijke waardes, dus ik kon niet meten of er spanning op het hartje stond.</p>
+    </section>
+    <section class="card oplossing">
+      <p><span class="label">Oplossing.</span> Ik vertrouwde de meter niet meer en testte in plaats daarvan het hartje op een ander bord, waar het wel werkte.</p>
+    </section>
+    <section class="card probleem">
+      <p><span class="label">Probleem 3.</span> Toen ik het hartje heel snel van groen naar rood liet wisselen, herstartte het bord steeds (<code>POWERON_RESET</code> in de monitor).</p>
+    </section>
+    <section class="card oplossing">
+      <p><span class="label">Aanpak.</span> Waarschijnlijk geeft de USB-voeding te weinig stroom als veel LEDs fel aan gaan. Ik houd de helderheid lager, gebruik een betere kabel en later komen de condensator en een aparte 5V-voeding. Of dit het echt oplost heb ik nog niet getest.</p>
+    </section>
+    <section class="card probleem">
+      <p><span class="label">Probleem 4.</span> In mijn script met wifi kreeg ik <code>OSError: Wifi Internal State Error</code> en daarna &ldquo;Wi-Fi niet verbonden&rdquo;.</p>
+    </section>
+    <section class="card oplossing">
+      <p><span class="label">Oplossing.</span> De naam van mijn hotspot (&ldquo;can&rsquo;s iPhone&rdquo;) heeft een gekrulde apostrof (U+2019), terwijl je in code makkelijk een gewone apostrof typt. Dat is een andere naam. De hotspot stond wel goed: 2,4 GHz, kanaal 6, WPA2. Ik gebruik de naam met <code>’</code> in de code, of geef de hotspot een simpelere naam.</p>
+    </section>
+    <section class="card">
+      <h2>De bekabeling</h2>
+      <p>Dit is het plan voor in de torso. De Nano zit op een klein breadboard (47 x 35 mm), zodat alles past. De 5V komt van de VBUS-pin van de Nano en gaat naar het hartje en de strip. Beide hebben hun eigen GND-draad naar een GND-pin van de Nano. D5 stuurt het hartje aan en D6 de strip. De weerstand van 330 &Omega; in de datalijn van de strip is optioneel en de condensator laat ik voor nu weg.</p>
+      <p>De Nano krijgt stroom van een aparte USB-lader (5 V, 1 tot 2 A). Ik gebruik niet de stroomaansluiting van Reachy zelf. De kabel loopt langs de kabels aan de achterkant van Reachy naar buiten.</p>
+      <figure>
+        <img src="sprint4/bekabeling.svg" alt="Schema: de Nano ESP32 op een mini-breadboard met draden naar het hartje en de strip en een USB-lader">
+        <figcaption>Het bekabelingsplan voor in de torso.</figcaption>
+      </figure>
+    </section>
+    <section class="card">
+      <h2>Resultaten</h2>
+      <p>Het hartje werkt: het licht op en wisselt van kleur. De code om de strip te laten ademen en het hartje te laten kloppen op de hartslag schrijf ik later in de sprint.</p>
+    </section>
+    <section class="card">
+      <h2>Wat ik hieruit leer</h2>
+      <p>Als iets niet werkt en mijn meetapparatuur ook niet klopt, test ik het onderdeel op een bord waarvan ik weet dat het werkt. Dat bespaarde me veel gezoek. Ik leerde ook dat MicroPython GPIO-nummers gebruikt en dat stroom de grootste beperking is bij veel LEDs.</p>
+    </section>
+    <section class="card bronnen">
+      <h2>Bronnen</h2>
+      <ul>
+        <li>Arduino Help, Reset the Arduino bootloader on the Nano ESP32. <a href="https://support.arduino.cc/hc/en-us/articles/9810414060188-Reset-the-Arduino-bootloader-on-the-Nano-ESP32" style="color:#002ea3">support.arduino.cc</a></li>
+        <li>Tinytronics, WS2812B LED-matrix 8x8 flexibel. <a href="https://www.tinytronics.nl/en/lighting/matrix/ws2812b-digitale-5050-rgb-led-matrix-8x8-flexible" style="color:#002ea3">tinytronics.nl</a></li>
+      </ul>
+    </section>
+
+    <div class="pagenav"><a href="sprint-4.html">← Overzicht</a><a href="sprint-4-torso.html">2 Torso en 3D-print →</a></div>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevLog Sprint 4 - Overzicht</title>
+  <link rel="stylesheet" href="stylish.css">
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
+</head>
+<body class="devlog sprint2">
+<div class="s2-layout">
+  <nav class="s2-side">
+    <p class="s2-title">Sprint 4</p>
+      <a href="sprint-4.html" class="actief">Overzicht</a>
+      <a href="sprint-4-lichten.html">1 Lichten</a>
+      <a href="sprint-4-torso.html">2 Torso en 3D-print</a>
+      <a href="sprint-4-userstories.html">3 User stories en testen</a>
+      <a href="sprint-4-concept.html">4 Concept: aannames</a>
+      <a href="sprint-4-apparaten.html">5 Invoer en uitvoer</a>
+      <a href="sprint-4-git.html">6 Git en GitLab</a>
+      <a href="sprint-4-cd.html">7 Externe cd-drive</a>
+      <a class="s2-home" href="index.html">← Home</a>
+  </nav>
+  <main class="devlog-page">
+    <h1>Sprint 4</h1>
+    <p class="intro">DevLog Bio-Reachy</p>
+    <p class="datum">30 november t/m 8 januari</p>
+
+    <section class="card">
+      <h2>Waar gaat deze sprint over?</h2>
+      <p>In Sprint 3 stond de lamp nog los naast de robot. In Sprint 4 wil ik het licht echt in Reachy brengen, voor het &ldquo;I Miss You&rdquo;-concept. Bin stelde dit zelf al voor: een dunne LED-strip in de torso of nek en een hartje op zijn borst.</p>
+      <p>Dit zijn mijn doelen.</p>
+      <ul>
+        <li><strong>Licht in de robot.</strong> Een LED-strip in de nek die de ademhaling laat zien en een hartje (8x8 LED-paneel) dat klopt op de hartslag. De kleur laat de stemming zien.</li>
+        <li><strong>De torso aanpassen.</strong> Het licht moet door het witte plastic van de torso heen schijnen, dus de wand moet dunner worden op de plek van het hartje.</li>
+        <li><strong>Testen met mensen voorbereiden.</strong> User stories in GitLab voor de externe hardware en voor de user test.</li>
+      </ul>
+      <p>Daarnaast werkte ik een concept uit waarin Reachy van een simpel naar een controversieel onderwerp gaat en aannames in logs schrijft (pagina 4), en deed ik met Yusuf een aanpassing op de site (pagina 5).</p>
+    </section>
+    <section class="card">
+      <h2>Mijn team</h2>
+      <ul>
+        <li><strong>Can (ik)</strong> werkte aan de lichten (hartje en strip), de torso en de user stories.</li>
+        <li><strong>Yusuf</strong> bouwde op de site de keuze voor een eigen invoer- en uitvoerapparaat, op basis van mijn idee.</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>Het begin      </ul>
+    </section>
+    <section class="card">
+      <h2>Het begin van de sprint</h2>
+      <p>De sprint begon op maandag 30 november. Bin had in Sprint 3 al gezegd dat hij een dunne LED-strip in de nek of torso en een hartje op de borst een mooi idee vond. Daar ging ik mee aan de slag.</p>
+      <p>Ik schreef twee user stories in GitLab (in het Engels, net als de rest van het project):</p>
+      <ul>
+        <li><strong>External lights: NeoPixel strip and heart.</strong> De strip in de nek laat de ademhaling zien, het hartje laat de hartslag zien en de kleur van beide laat de stemming zien. Dit is vooral pagina 1 en 2.</li>
+        <li><strong>User testing external hardware.</strong> Met echte gebruikers testen of de externe lichten het gevoel veranderen. Dit is pagina 3.</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>Planning en standups</h2>
+      <p>We hielden de standups op dezelfde manier als in Sprint 3: op maandag, donderdag en vrijdag online, en op dinsdag fysiek. In elke standup bespraken we per persoon wat je had gedaan, wat je ging doen en of je hulp nodig had.</p>
+      <p>Er waren deze sprint minder deadlines, dus we stuurden elkaar ook minder reminders.</p>
+    </section>
+    <section class="card">
+      <h2>Tijdlijn</h2>
+      <ul>
+        <li><strong>ma 30 nov.</strong> Start van de sprint.</li>
+        <li><strong>do 10 dec.</strong> Begin van mijn zijproject met de externe cd-drive. <a href="sprint-4-cd.html" style="color:#002ea3">Pagina 7</a></li>
+        <li><strong>zo 13 dec.</strong> Git en GitLab weer werkend gekregen, en het hartje getest: het werkt op een gewone ESP32 met MicroPython. <a href="sprint-4-git.html" style="color:#002ea3">Pagina 6</a> en <a href="sprint-4-lichten.html" style="color:#002ea3">1</a></li>
+        <li><strong>di 15 dec.</strong> Een wifi-fout in het script dat het hartje aanstuurt. <a href="sprint-4-lichten.html" style="color:#002ea3">Pagina 1</a></li>
+        <li><strong>do 17 dec.</strong> De torso opgemeten en een dunner vlak voor het hartje gemaakt. <a href="sprint-4-torso.html" style="color:#002ea3">Pagina 2</a></li>
+        <li><strong>vr 18 dec.</strong> De geprinte torso past op Reachy. Plan voor de bekabeling en de stroom. <a href="sprint-4-torso.html" style="color:#002ea3">Pagina 2</a> en <a href="sprint-4-lichten.html" style="color:#002ea3">1</a></li>
+        <li><strong>za 19 dec.</strong> Het concept &ldquo;aannames in logs&rdquo; uitgewerkt. <a href="sprint-4-concept.html" style="color:#002ea3">Pagina 4</a></li>
+        <li><strong>zo 20 dec.</strong> Eerste versie van deze DevLog.</li>
+        <li><strong>vr 8 jan.</strong> Einde van de sprint.</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>Gebruik van AI</h2>
+      <p>Bij een paar onderdelen gebruikte ik Claude (AI) als hulp: het meten van de torso-STL en het maken van het dunnere vlak, het opzoeken van fouten bij de Arduino en MicroPython, en het bedenken van het voorbeeldonderwerp bij het concept. De keuzes maakte ik zelf. Per pagina staat wat ik zelf deed en waar ik hulp kreeg.</p>
+    </section>
+    <section class="card">
+      <h2>Pagina's van deze sprint</h2>
+      <ul>
+        <li><a href="sprint-4-lichten.html" style="color:#002ea3">1. Lichten: hartje en strip</a></li>
+        <li><a href="sprint-4-torso.html" style="color:#002ea3">2. Torso en 3D-print</a></li>
+        <li><a href="sprint-4-userstories.html" style="color:#002ea3">3. User stories en user testing</a></li>
+        <li><a href="sprint-4-concept.html" style="color:#002ea3">4. Concept: aannames in logs</a></li>
+        <li><a href="sprint-4-apparaten.html" style="color:#002ea3">5. Invoer- en uitvoerapparaat kiezen</a></li>
+        <li><a href="sprint-4-git.html" style="color:#002ea3">6. Git en GitLab</a></li>
+        <li><a href="sprint-4-cd.html" style="color:#002ea3">7. Externe cd-drive</a></li>
+      </ul>
+    </section>
+
+    <div class="pagenav"><span></span><a href="sprint-4-lichten.html">1 Lichten →</a></div>
+  </main>
+</div>
+</body>
+</html>

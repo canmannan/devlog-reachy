@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevLog Sprint 4 - 2. Torso en 3D-print</title>
+  <link rel="stylesheet" href="stylish.css">
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
+</head>
+<body class="devlog sprint2">
+<div class="s2-layout">
+  <nav class="s2-side">
+    <p class="s2-title">Sprint 4</p>
+      <a href="sprint-4.html">Overzicht</a>
+      <a href="sprint-4-lichten.html">1 Lichten</a>
+      <a href="sprint-4-torso.html" class="actief">2 Torso en 3D-print</a>
+      <a href="sprint-4-userstories.html">3 User stories en testen</a>
+      <a href="sprint-4-concept.html">4 Concept: aannames</a>
+      <a href="sprint-4-apparaten.html">5 Invoer en uitvoer</a>
+      <a href="sprint-4-git.html">6 Git en GitLab</a>
+      <a href="sprint-4-cd.html">7 Externe cd-drive</a>
+      <a class="s2-home" href="index.html">← Home</a>
+  </nav>
+  <main class="devlog-page">
+    <h1>2. Torso en 3D-print</h1>
+    <p class="intro">Hoe ik de torso aanpaste zodat het licht van het hartje erdoorheen schijnt.</p>
+    <p class="datum">17 en 18 december 2026</p>
+
+    <section class="card">
+      <h2>Waarom</h2>
+      <p>Bin wil dat het hartje in de torso van Reachy zit en door het witte plastic heen schijnt. Maar het plastic van de torso is te dik: ook in het donker kwam het licht niet door het plastic heen. Dus moest de wand dunner worden op de plek van het hartje.</p>
+    </section>
+    <section class="card">
+      <h2>Wat ik deed</h2>
+      <ol>
+        <li>Ik liet de STL van de torso opmeten. De torso is ongeveer 155 x 155 x 120 mm met een wand van ongeveer 3 mm. Het bestand stond in meters.</li>
+        <li>Ik koos een plek aan de hoge kant van de torso voor het hartje, met ruimte voor het paneel van 80 x 80 mm.</li>
+        <li>Ik liet een verdiept vlak maken aan de <strong>binnenkant</strong> van de torso, zodat de buitenkant glad en heel blijft. Het vlak is 82 x 82 mm (1 mm speling rondom), volgt de kromming van de wand en laat gemiddeld <strong>0,9 mm</strong> plastic over (tussen 0,77 en 1,0 mm). Het vlak is ongeveer 2 mm diep en zit 13,8 mm boven de onderrand en 24 mm onder de bovenrand van de voorkant. Het bestand is gecontroleerd: het is watertight en er is alleen wand weggehaald.</li>
+        <li>De torso is geprint in paars, de enige kleur die er was. De print past op Reachy, tussen het hoofd en de voet.</li>
+        <li>Ik maakte een plan om de elektronica te verstoppen: de Arduino zit in de torso en de stroomkabel loopt langs de kabels aan de achterkant van Reachy. De voet heeft een USB-C-poort, een stroomaansluiting en een knop.</li>
+      </ol>
+      <p><strong>Hulp van AI.</strong> Het meten van de STL, het kiezen van de maten en het maken van het verdiepte vlak deed ik met hulp van Claude. Ik koos zelf voor de aanpak (dunner maken aan de binnenkant).</p>
+      <div class="figure-row">
+        <figure>
+          <img src="sprint4/torso-plaatsing.png" alt="Twee aanzichten van de torso met een rood vierkant van 80 bij 80 millimeter">
+          <figcaption>De plek van het 8x8-paneel op de torso: de hoge kant (links) is bijna plat.</figcaption>
+        </figure>
+        <figure>
+          <img src="sprint4/torso-doorsnede.png" alt="Doorsnede van de torso met het dunne vlak">
+          <figcaption>Doorsnede: het dunne vlak aan de binnenkant, met links het zijaanzicht.</figcaption>
+        </figure>
+      </div>
+      <div class="figure-row">
+        <figure>
+          <img src="sprint4/torso-geprint.jpg" alt="De paarse geprinte torso op Reachy, tussen het witte hoofd en de witte voet">
+          <figcaption>De paarse torso op Reachy.</figcaption>
+        </figure>
+        <figure>
+          <img src="sprint4/reachy-poorten.jpg" alt="De onderkant van de voet van Reachy met een USB-C-poort, een stroomaansluiting en een knop">
+          <figcaption>De poorten aan de voet van Reachy, waar de extra kabel langs kan.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="card probleem">
+      <p><span class="label">Probleem.</span> De wand van de torso is ongeveer 3 mm dik en laat het licht van het hartje niet door, ook niet in het donker.</p>
+    </section>
+    <section class="card oplossing">
+      <p><span class="label">Oplossing.</span> Een verdiept vlak aan de binnenkant, zodat er nog ongeveer 0,9 mm plastic overblijft. Dit zit in de STL zelf, dus ik kan het direct printen. De buitenkant verandert niet.</p>
+    </section>
+    <section class="card">
+      <h2>Wat ik hieruit leer</h2>
+      <p>Ik leerde eerst te meten voordat ik iets besluit: pas toen ik de wanddikte kende (ongeveer 3 mm), kon ik een dikte kiezen. Nog niet getest: hoe goed het licht door de dunne wand en het paarse plastic komt.</p>
+    </section>
+
+    <div class="pagenav"><a href="sprint-4-lichten.html">← 1 Lichten</a><a href="sprint-4-userstories.html">3 User stories en testen →</a></div>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevLog Sprint 4 - 6. Git en GitLab</title>
+  <link rel="stylesheet" href="stylish.css">
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
+</head>
+<body class="devlog sprint2">
+<div class="s2-layout">
+  <nav class="s2-side">
+    <p class="s2-title">Sprint 4</p>
+      <a href="sprint-4.html">Overzicht</a>
+      <a href="sprint-4-lichten.html">1 Lichten</a>
+      <a href="sprint-4-torso.html">2 Torso en 3D-print</a>
+      <a href="sprint-4-userstories.html">3 User stories en testen</a>
+      <a href="sprint-4-concept.html">4 Concept: aannames</a>
+      <a href="sprint-4-apparaten.html">5 Invoer en uitvoer</a>
+      <a href="sprint-4-git.html" class="actief">6 Git en GitLab</a>
+      <a href="sprint-4-cd.html">7 Externe cd-drive</a>
+      <a class="s2-home" href="index.html">← Home</a>
+  </nav>
+  <main class="devlog-page">
+    <h1>6. Git en GitLab</h1>
+    <p class="intro">Wat er misging met pullen en pushen, en hoe ik het oploste.</p>
+    <p class="datum">13 december 2026</p>
+
+    <section class="card">
+      <h2>Waarom</h2>
+      <p>Ik werk met GitLab. Op 13 december liep ik vast met pullen en pushen en moest ik dat eerst oplossen.</p>
+    </section>
+    <section class="card">
+      <h2>Wat ik deed</h2>
+      <ol>
+        <li>Een <code>git pull</code> lukte niet door lokale wijzigingen. Ik zette mijn werk tijdelijk opzij met <code>git stash</code> en deed daarna de pull.</li>
+        <li>De pull gaf een merge-conflict. Ik loste dat op en maakte de merge-commit.</li>
+        <li>Pushen naar <code>main</code> mocht niet, want <code>main</code> is beschermd. Ik maakte een eigen branch en opende een merge request.</li>
+        <li>De pipeline in GitLab faalde in de ruff-check op <code>src/reachy/log_breathing.py</code>. Ik paste de opmaak aan zodat de check slaagt.</li>
+      </ol>
+    </section>
+    <section class="card probleem">
+      <p><span class="label">Probleem.</span> Pullen werkte niet door lokale wijzigingen, en pushen naar <code>main</code> werd geweigerd.</p>
+    </section>
+    <section class="card oplossing">
+      <p><span class="label">Oplossing.</span> Eerst <code>git stash</code>, dan pullen, en mijn werk op een eigen branch zetten met een merge request.</p>
+    </section>
+    <section class="card">
+      <h2>Wat ik hieruit leer</h2>
+      <p>Ik werk voortaan op een eigen branch, want <code>main</code> is beschermd. Ruff controleert de opmaak van de code in de pipeline, dus ik draai het liever lokaal voordat ik push.</p>
+    </section>
+
+    <div class="pagenav"><a href="sprint-4-apparaten.html">← 5 Invoer en uitvoer</a><a href="sprint-4-cd.html">7 Externe cd-drive →</a></div>
+  </main>
+</div>
+</body>
+</html>
