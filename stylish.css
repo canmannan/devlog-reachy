@@ -18,7 +18,7 @@ body {
 .grid {
   display: grid;
   height: 100vh;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
 }
 /*gwn informatie over de blokken met de tekst overlay*/
 .block {
@@ -34,6 +34,7 @@ body {
 .block:nth-child(1) { background: #FF4C4C; }
 .block:nth-child(2) { background: #fee500; }
 .block:nth-child(3) { background: #42e171; }
+.block:nth-child(4) { background: #4c8dff; }
 
 /*hier is de hover blok en vergroting*/
 .block:hover {
