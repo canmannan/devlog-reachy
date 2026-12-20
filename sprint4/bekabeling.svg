@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 500" width="560" height="500" font-family="Arial, Helvetica, sans-serif">
+<title>Bekabeling in de torso</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1 L8 5 L2 9" fill="none" stroke="#5E5E5E" stroke-width="1.5"/></marker></defs>
+<rect width="560" height="500" fill="#ffffff"/>
+<rect x="20" y="30" width="190" height="390" rx="8" fill="none" stroke="#878787" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="30" y="40" font-size="12" fill="#5E5E5E" dominant-baseline="central">Mini-breadboard</text>
+<g fill="none" stroke-width="1.5">
+<path d="M166 80 H360" stroke="#1D9E75"/>
+<path d="M166 120 H360" stroke="#878787"/>
+<path d="M166 180 H250" stroke="#E24B4A"/>
+<path d="M250 160 V240" stroke="#E24B4A"/>
+<path d="M250 160 H360" stroke="#E24B4A"/>
+<path d="M250 240 H360" stroke="#E24B4A"/>
+<path d="M166 300 H360" stroke="#878787"/>
+<path d="M166 360 H260" stroke="#1D9E75"/>
+<path d="M320 360 H360" stroke="#1D9E75"/>
+</g>
+<circle cx="250" cy="180" r="3" fill="#E24B4A"/>
+<rect x="36" y="50" width="130" height="350" rx="8" fill="#EFEFEF" stroke="#5E5E5E" stroke-width="1"/>
+<g font-size="14" fill="#2C2C2C" dominant-baseline="central">
+<text x="85" y="240" text-anchor="middle" font-weight="bold">Nano ESP32</text>
+<g font-size="12" fill="#444444" text-anchor="end"><text x="158" y="80">D5</text><text x="158" y="120">GND</text><text x="158" y="180">VBUS</text><text x="158" y="300">GND</text><text x="158" y="360">D6</text></g>
+</g>
+<rect x="20" y="440" width="150" height="44" rx="8" fill="#EFEFEF" stroke="#5E5E5E" stroke-width="1"/>
+<text x="95" y="462" font-size="14" font-weight="bold" fill="#2C2C2C" text-anchor="middle" dominant-baseline="central">USB-lader 5V</text>
+<line x1="95" y1="440" x2="95" y2="402" stroke="#5E5E5E" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="103" y="430" font-size="12" fill="#444444" dominant-baseline="central">USB-C</text>
+<rect x="260" y="351" width="60" height="18" rx="4" fill="#EFEFEF" stroke="#5E5E5E" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="290" y="360" font-size="12" fill="#2C2C2C" text-anchor="middle" dominant-baseline="central">330 Ω</text>
+<text x="290" y="384" font-size="12" fill="#444444" text-anchor="middle" dominant-baseline="central">optioneel</text>
+<rect x="360" y="55" width="130" height="130" rx="8" fill="#FBEAF0" stroke="#993556" stroke-width="1"/>
+<g fill="#72243E" dominant-baseline="central"><text x="445" y="100" font-size="14" font-weight="bold" text-anchor="middle">Hartje 8x8</text><g font-size="12"><text x="368" y="80">DIN</text><text x="368" y="120">GND</text><text x="368" y="160">5V</text></g></g>
+<rect x="360" y="215" width="130" height="170" rx="8" fill="#FBEAF0" stroke="#993556" stroke-width="1"/>
+<g fill="#72243E" dominant-baseline="central"><text x="445" y="270" font-size="14" font-weight="bold" text-anchor="middle">Strip</text><g font-size="12"><text x="368" y="240">5V</text><text x="368" y="300">GND</text><text x="368" y="360">DIN</text></g></g>
+<g font-size="12" fill="#444444" dominant-baseline="central">
+<line x1="210" y1="462" x2="234" y2="462" stroke="#E24B4A" stroke-width="1.5"/><text x="242" y="462">5V</text>
+<line x1="290" y1="462" x2="314" y2="462" stroke="#878787" stroke-width="1.5"/><text x="322" y="462">GND</text>
+<line x1="380" y1="462" x2="404" y2="462" stroke="#1D9E75" stroke-width="1.5"/><text x="412" y="462">Data</text>
+</g>
+</svg>
